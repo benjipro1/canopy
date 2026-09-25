@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "canopy-api",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--port", "8000"],
+      "env": {
+        "DATABASE_URL": "postgresql+psycopg://canopy:canopy-dev@127.0.0.1:55432/canopy",
+        "UPLOAD_DIR": "./backend/uploads",
+        "ADMIN_EMAIL": "admin@canopy.local",
+        "ADMIN_PASSWORD": "canopy-dev",
+        "MQTT_HOST": "127.0.0.1",
+        "MQTT_USER": "canopy",
+        "MQTT_PASSWORD": "canopy-dev"
+      },
+      "port": 8000
+    },
+    {
+      "name": "canopy-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}

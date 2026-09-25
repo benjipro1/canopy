@@ -1,0 +1,22 @@
+# Sirve el build de React y hace de proxy hacia la API.
+# HTTPS lo maneja Tailscale (`tailscale serve`) o se accede por http dentro del Tailnet.
+:80 {
+	encode zstd gzip
+
+	request_body /api/notes* {
+		max_size 100MB
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+	}
+}
