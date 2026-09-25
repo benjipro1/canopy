@@ -1,5 +1,9 @@
 import type {
   ActivityItem,
+  Alert,
+  AlertRule,
+  AlertSettings,
+  Notifications,
   Device,
   EnvRange,
   Environment,
@@ -142,4 +146,23 @@ export const api = {
   updateDevice: (id: number, body: { name?: string | null; space_id?: number | null }) =>
     request<Device>(`/devices/${id}`, json('PATCH', body)),
   deleteDevice: (id: number) => request<void>(`/devices/${id}`, { method: 'DELETE' }),
+
+  alertSettings: (spaceId: number) => request<AlertSettings>(`/spaces/${spaceId}/alert-settings`),
+  saveAlertSettings: (spaceId: number, body: { rules: AlertRule[]; watering_reminder_hours: number | null }) =>
+    request<AlertSettings>(`/spaces/${spaceId}/alert-settings`, json('PUT', body)),
+  alerts: (params: { spaceId?: number; active?: boolean; limit?: number } = {}) => {
+    const q = new URLSearchParams()
+    if (params.spaceId) q.set('space_id', String(params.spaceId))
+    if (params.active) q.set('active', 'true')
+    if (params.limit) q.set('limit', String(params.limit))
+    return request<Alert[]>(`/alerts?${q}`)
+  },
+
+  notifications: () => request<Notifications>('/notifications'),
+  updateNotifications: (body: { summary_hour?: number | null; timezone?: string }) =>
+    request<Notifications>('/notifications', json('PATCH', body)),
+  telegramLink: () =>
+    request<{ code: string; url: string | null }>('/notifications/telegram/link', { method: 'POST' }),
+  unlinkTelegram: () => request<void>('/notifications/telegram', { method: 'DELETE' }),
+  testNotification: () => request<void>('/notifications/test', { method: 'POST' }),
 }

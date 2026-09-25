@@ -23,9 +23,20 @@ export function useLiveUpdates(enabled: boolean) {
         : [...devices, device]
 
     const onEvent = (event: LiveEvent) => {
+      if (event.type === 'alert') {
+        for (const key of [['alerts'], ['spaces'], ['space', event.space_id], ['activity', event.space_id]]) {
+          queryClient.invalidateQueries({ queryKey: key })
+        }
+        return
+      }
+      if (event.type === 'notifications') {
+        queryClient.invalidateQueries({ queryKey: ['notifications'] })
+        return
+      }
       if (event.space_id != null) {
         queryClient.setQueryData<Environment>(['environment', event.space_id], (env) =>
           env && {
+            ...env,
             reading: event.type === 'reading' ? event.reading : env.reading,
             devices: upsertDevice(env.devices, event.device),
           },

@@ -53,6 +53,8 @@ export interface Space {
   plant_count: number
   strain_count: number
   last_watering_at: string | null
+  active_alerts: number
+  watering_reminder_hours: number | null
 }
 
 export interface SpaceDetail extends Space {
@@ -87,7 +89,7 @@ export interface ReservoirLog {
 }
 
 export interface ActivityItem {
-  kind: 'riego' | 'nota' | 'tanque' | 'etapa'
+  kind: 'riego' | 'nota' | 'tanque' | 'etapa' | 'alerta'
   id: number
   at: string
   plant_id: number | null
@@ -114,9 +116,17 @@ export interface Device {
   last_seen: string | null
 }
 
+export type MetricKey = 'temp' | 'rh' | 'vpd' | 'lux'
+
+export interface Range {
+  min: number | null
+  max: number | null
+}
+
 export interface Environment {
   reading: Reading | null
   devices: Device[]
+  ranges: Partial<Record<MetricKey, Range>>
 }
 
 export type EnvRange = '24h' | '7d' | '30d' | 'ciclo'
@@ -131,3 +141,44 @@ export interface Series {
 export type LiveEvent =
   | { type: 'reading'; space_id: number | null; reading: Reading; device: Device }
   | { type: 'device'; space_id: number | null; device: Device }
+  | { type: 'alert'; space_id: number }
+  | { type: 'notifications' }
+
+export interface AlertRule {
+  metric: MetricKey
+  stage: Stage | null
+  min: number | null
+  max: number | null
+}
+
+export interface AlertSettings {
+  rules: (AlertRule & { id: number })[]
+  watering_reminder_hours: number | null
+  current: Partial<Record<MetricKey, Range>>
+}
+
+export interface Alert {
+  id: number
+  space_id: number
+  kind: 'rango' | 'offline' | 'riego'
+  status: 'activa' | 'resuelta'
+  metric: MetricKey | null
+  direction: 'alta' | 'baja' | null
+  value: number | null
+  peak: number | null
+  threshold: number | null
+  plant_id: number | null
+  started_at: string
+  confirmed_at: string | null
+  ended_at: string | null
+  title: string
+  detail: string
+}
+
+export interface Notifications {
+  telegram_configured: boolean
+  bot_username: string | null
+  linked: boolean
+  summary_hour: number | null
+  timezone: string
+}

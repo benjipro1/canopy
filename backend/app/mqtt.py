@@ -8,6 +8,7 @@ import logging
 
 import paho.mqtt.client as mqtt
 
+from app.alerts import evaluate_reading
 from app.config import get_settings
 from app.db import SessionLocal
 from app.ingest import handle_status, handle_telemetry
@@ -39,6 +40,7 @@ def _on_message(_client: mqtt.Client, _userdata, msg: mqtt.MQTTMessage) -> None:
                 result = handle_telemetry(db, device_id, msg.payload)
                 if result:
                     device, reading = result
+                    evaluate_reading(db, device, reading)
                     if device.owner_id is not None:
                         hub.send_threadsafe(
                             device.owner_id,

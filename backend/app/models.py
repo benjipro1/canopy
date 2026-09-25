@@ -39,6 +39,9 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     telegram_chat_id: Mapped[str | None] = mapped_column(String(64))
+    timezone: Mapped[str] = mapped_column(String(64), default="UTC")
+    summary_hour: Mapped[int | None] = mapped_column(Integer)  # hora local del resumen diario
+    last_summary_on: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
@@ -52,6 +55,8 @@ class Space(Base):
     stage: Mapped[str] = mapped_column(String(20), default=Stage.vegetativa)
     stage_started_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     archived: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Avisar si una planta pasa más de estas horas sin riego (None = sin recordatorio)
+    watering_reminder_hours: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     plants: Mapped[list["Plant"]] = relationship(
@@ -195,3 +200,60 @@ class Reading(Base):
     vpd: Mapped[float | None] = mapped_column(Float)
 
     __table_args__ = (Index("ix_readings_space_time", "space_id", "time"),)
+
+
+class Metric(StrEnum):
+    temp = "temp"
+    rh = "rh"
+    vpd = "vpd"
+    lux = "lux"
+
+
+class AlertKind(StrEnum):
+    rango = "rango"
+    offline = "offline"
+    riego = "riego"
+
+
+class AlertStatus(StrEnum):
+    pendiente = "pendiente"  # fuera de rango, esperando confirmarse (evita avisar por un pico)
+    activa = "activa"
+    resuelta = "resuelta"
+
+
+class AlertRule(Base):
+    """Rango aceptable de una métrica en un espacio. Con `stage`, aplica solo en esa etapa
+    y tiene prioridad sobre la regla general (stage = None) de la misma métrica."""
+
+    __tablename__ = "alert_rules"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    space_id: Mapped[int] = mapped_column(ForeignKey("spaces.id", ondelete="CASCADE"), index=True)
+    metric: Mapped[str] = mapped_column(String(10))
+    stage: Mapped[str | None] = mapped_column(String(20))
+    min: Mapped[float | None] = mapped_column(Float)
+    max: Mapped[float | None] = mapped_column(Float)
+
+
+class Alert(Base):
+    __tablename__ = "alerts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    space_id: Mapped[int] = mapped_column(ForeignKey("spaces.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20), default=AlertStatus.pendiente)
+    metric: Mapped[str | None] = mapped_column(String(10))
+    direction: Mapped[str | None] = mapped_column(String(10))  # alta | baja
+    threshold: Mapped[float | None] = mapped_column(Float)
+    value: Mapped[float | None] = mapped_column(Float)  # último valor
+    peak: Mapped[float | None] = mapped_column(Float)  # valor más extremo
+    plant_id: Mapped[int | None] = mapped_column(ForeignKey("plants.id", ondelete="CASCADE"))
+    device_pk: Mapped[int | None] = mapped_column(ForeignKey("devices.id", ondelete="CASCADE"))
+    started_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    confirmed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    recovering_since: Mapped[datetime | None] = mapped_column(UTCDateTime)
+    ended_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
+
+    __table_args__ = (Index("ix_alerts_space_status", "space_id", "status"),)

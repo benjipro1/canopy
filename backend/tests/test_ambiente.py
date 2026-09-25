@@ -102,6 +102,7 @@ def test_environment_empty_without_sensor(client):
     assert client.get(f"/api/spaces/{space['id']}/environment").json() == {
         "reading": None,
         "devices": [],
+        "ranges": {},
     }
 
 

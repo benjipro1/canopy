@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.alerts import resolve_watering
 from app.db import get_db, utcnow
 from app.models import StageEvent, User, Watering
 from app.schemas import PlantDetail, PlantUpdate, StageChange, WateringIn, WateringOut
@@ -85,6 +86,7 @@ def create_watering(
     watering = Watering(owner_id=user.id, plant_id=plant.id, **data)
     db.add(watering)
     db.commit()
+    resolve_watering(db, plant.id, watering.at)
     return watering
 
 

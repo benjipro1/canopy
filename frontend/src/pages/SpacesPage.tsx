@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { SpaceForm } from '../components/forms'
-import { IconArrowUpRight, IconPlus } from '../components/icons'
+import { IconAlert, IconArrowUpRight, IconPlus } from '../components/icons'
 import { Button, Empty, ErrorText, Sheet, Spinner, StagePill } from '../components/ui'
 import { api } from '../lib/api'
 import { SYSTEM_LABEL, dayOf, stageLabel, timeAgo } from '../lib/format'
@@ -50,7 +50,16 @@ export function SpacesPage() {
                     {SYSTEM_LABEL[space.system_type]} · Día {dayOf(space.stage_started_at)} de etapa
                   </p>
                 </div>
-                <IconArrowUpRight className="text-muted group-hover:text-accent" />
+                <span className="flex items-center gap-2">
+                  {space.active_alerts > 0 && (
+                    <span className="flex items-center gap-1 rounded-full bg-warn/12 px-2 py-0.5 font-mono text-xs text-warn">
+                      <IconAlert width={12} height={12} />
+                      {space.active_alerts}
+                      <span className="sr-only"> alertas activas</span>
+                    </span>
+                  )}
+                  <IconArrowUpRight className="text-muted group-hover:text-accent" />
+                </span>
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <StagePill>{stageLabel(space.stage)}</StagePill>

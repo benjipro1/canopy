@@ -1,18 +1,32 @@
 import { Link } from 'react-router'
 import { compactLux, thousands, timeAgo } from '../lib/format'
 import { useNow } from '../lib/live'
-import type { Environment } from '../lib/types'
+import type { Environment, MetricKey, Range } from '../lib/types'
 import { IconArrowRight, IconClock } from './icons'
 
 /** Una lectura más vieja que esto se considera "sin datos en vivo" (el nodo publica cada 60 s). */
 const STALE_MS = 3 * 60_000
+/** Igual que LIGHTS_ON_LUX del backend: debajo de esto el VPD no se vigila. */
+const LIGHTS_ON_LUX = 1000
 
 interface Metric {
+  key: MetricKey
   label: string
   value: string
   unit?: string
   caption: string
+  status?: 'ok' | 'alta' | 'baja'
 }
+
+/** Compara el valor con el rango vigente del espacio (F3). */
+function withRange(metric: Metric, raw: number | null | undefined, range: Range | undefined, fmt: (v: number) => string): Metric {
+  if (raw == null || !range) return metric
+  if (range.max != null && raw > range.max) return { ...metric, status: 'alta', caption: `Alta · máx ${fmt(range.max)}` }
+  if (range.min != null && raw < range.min) return { ...metric, status: 'baja', caption: `Baja · mín ${fmt(range.min)}` }
+  return { ...metric, status: 'ok', caption: 'En rango' }
+}
+
+const DOT = { ok: 'bg-leaf', alta: 'bg-caution', baja: 'bg-caution' }
 
 /**
  * Tarjeta "Ambiente · el aire compartido" del mockup.
@@ -24,12 +38,32 @@ export function EnvironmentCard({ spaceId, env }: { spaceId: number; env?: Envir
   const hasDevice = (env?.devices.length ?? 0) > 0
   const live = !!r && now.getTime() - new Date(r.time).getTime() < STALE_MS && env!.devices.some((d) => d.online)
 
+  const ranges = env?.ranges ?? {}
+  const lightsOff = r?.lux != null && r.lux < LIGHTS_ON_LUX
   const empty = (caption: string) => ({ value: '—', caption })
   const metrics: Metric[] = [
-    { label: 'Temp', unit: '°C', ...(r?.temp != null ? { value: r.temp.toFixed(1), caption: 'Aire' } : empty('Sin dato')) },
-    { label: 'Humedad', unit: '%', ...(r?.rh != null ? { value: Math.round(r.rh).toString(), caption: 'Relativa' } : empty('Sin dato')) },
-    { label: 'Lux', ...(r?.lux != null ? { value: compactLux(r.lux), caption: `${thousands(r.lux)} lx` } : empty('Sin dato')) },
-    { label: 'VPD', unit: 'kPa', value: r?.vpd != null ? r.vpd.toFixed(2) : '—', caption: 'Calculado · temp + HR' },
+    withRange(
+      { key: 'temp', label: 'Temp', unit: '°C', ...(r?.temp != null ? { value: r.temp.toFixed(1), caption: 'Aire' } : empty('Sin dato')) },
+      r?.temp, ranges.temp, (v) => `${v}°`,
+    ),
+    withRange(
+      { key: 'rh', label: 'Humedad', unit: '%', ...(r?.rh != null ? { value: Math.round(r.rh).toString(), caption: 'Relativa' } : empty('Sin dato')) },
+      r?.rh, ranges.rh, (v) => `${v}%`,
+    ),
+    withRange(
+      { key: 'lux', label: 'Lux', ...(r?.lux != null ? { value: compactLux(r.lux), caption: `${thousands(r.lux)} lx` } : empty('Sin dato')) },
+      r?.lux, ranges.lux, (v) => compactLux(v),
+    ),
+    withRange(
+      {
+        key: 'vpd',
+        label: 'VPD',
+        unit: 'kPa',
+        value: r?.vpd != null ? r.vpd.toFixed(2) : '—',
+        caption: lightsOff && ranges.vpd ? 'Luces apagadas' : 'Calculado · temp + HR',
+      },
+      r?.vpd, lightsOff ? undefined : ranges.vpd, (v) => v.toFixed(2),
+    ),
   ]
 
   return (
@@ -61,7 +95,7 @@ export function EnvironmentCard({ spaceId, env }: { spaceId: number; env?: Envir
       <dl className="mt-5 grid grid-cols-2">
         {metrics.map((m, i) => (
           <div
-            key={m.label}
+            key={m.key}
             className={[
               'py-4',
               i % 2 === 1 ? 'border-l border-forest-line pl-5' : 'pr-4',
@@ -71,7 +105,7 @@ export function EnvironmentCard({ spaceId, env }: { spaceId: number; env?: Envir
             <dt className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-forest-muted uppercase">
               {m.label}
               <span
-                className={`size-1.5 rounded-full ${live && m.value !== '—' ? 'bg-leaf' : 'bg-forest-muted/60'}`}
+                className={`size-1.5 rounded-full ${live && m.value !== '—' ? DOT[m.status ?? 'ok'] : 'bg-forest-muted/60'}`}
                 aria-hidden
               />
             </dt>
@@ -80,7 +114,11 @@ export function EnvironmentCard({ spaceId, env }: { spaceId: number; env?: Envir
                 {m.value}
               </span>
               {m.unit && <span className="ml-1 font-mono text-sm text-forest-muted">{m.unit}</span>}
-              <p className="mt-2 font-mono text-[10px] tracking-[0.14em] text-forest-muted uppercase">
+              <p
+                className={`mt-2 font-mono text-[10px] tracking-[0.14em] uppercase ${
+                  live && (m.status === 'alta' || m.status === 'baja') ? 'text-caution' : 'text-forest-muted'
+                }`}
+              >
                 {m.caption}
               </p>
             </dd>
@@ -91,7 +129,7 @@ export function EnvironmentCard({ spaceId, env }: { spaceId: number; env?: Envir
       <div className="mt-4 border-t border-forest-line pt-4">
         <p className="font-mono text-xs text-forest-muted">
           Última lectura · {r ? timeAgo(r.time, now) : '—'}
-          {hasDevice && !live && r && <span className="text-[#E6B95C]"> · el sensor no está reportando</span>}
+          {hasDevice && !live && r && <span className="text-caution"> · el sensor no está reportando</span>}
         </p>
         {hasDevice ? (
           <Link

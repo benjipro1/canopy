@@ -4,8 +4,9 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.alerts import describe
 from app.db import get_db, utcnow
-from app.models import Note, Plant, ReservoirLog, Space, StageEvent, User, Watering
+from app.models import Alert, AlertStatus, Note, Plant, ReservoirLog, Space, StageEvent, User, Watering
 from app.schemas import (
     ActivityItem,
     PlantIn,
@@ -133,7 +134,7 @@ def space_activity(
     db: Session = Depends(get_db),
     user: User = Depends(current_user),
 ):
-    """Línea de tiempo del espacio: riegos, notas, tanque y cambios de etapa."""
+    """Línea de tiempo del espacio: riegos, notas, tanque, cambios de etapa y alertas."""
     space = get_space(db, user, space_id)
     numbers = {p.id: p.number for p in space.plants}
     items: list[ActivityItem] = []
@@ -199,6 +200,25 @@ def space_activity(
                     id=r.id,
                     at=r.at,
                     data={"kind": r.kind, "ec": r.ec, "ph": r.ph, "volume_l": r.volume_l},
+                )
+            )
+
+        alerts = (
+            select(Alert)
+            .where(Alert.space_id == space.id, Alert.status != AlertStatus.pendiente)
+            .order_by(Alert.confirmed_at.desc())
+            .limit(limit)
+        )
+        for a in db.scalars(alerts):
+            title, detail = describe(db, a)
+            items.append(
+                ActivityItem(
+                    kind="alerta",
+                    id=a.id,
+                    at=a.confirmed_at or a.started_at,
+                    plant_id=a.plant_id,
+                    plant_number=numbers.get(a.plant_id) if a.plant_id else None,
+                    data={"title": title, "detail": detail, "status": a.status, "alert_kind": a.kind},
                 )
             )
 

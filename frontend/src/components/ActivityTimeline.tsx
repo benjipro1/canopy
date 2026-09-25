@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
 import { RESERVOIR_LABEL, num, pad2, stageLabel, timeAgo } from '../lib/format'
 import type { ActivityItem, ReservoirKind, Stage } from '../lib/types'
-import { IconDrop, IconFlask, IconNote, IconSprout } from './icons'
+import { IconAlert, IconCheck, IconDrop, IconFlask, IconNote, IconSprout } from './icons'
 
 const ICONS = {
   riego: IconDrop,
   nota: IconNote,
   tanque: IconFlask,
   etapa: IconSprout,
+  alerta: IconAlert,
 }
 
 const TITLES = {
@@ -15,6 +16,7 @@ const TITLES = {
   nota: 'Nota',
   tanque: 'Tanque',
   etapa: 'Cambio de etapa',
+  alerta: 'Alerta',
 }
 
 const n = (v: unknown) => num(typeof v === 'number' ? v : null)
@@ -50,6 +52,8 @@ function describe(item: ActivityItem): ReactNode {
     }
     case 'etapa':
       return <span>Pasa a {stageLabel(d.stage as Stage).toLowerCase()}</span>
+    case 'alerta':
+      return <span>{String(d.detail)}</span>
   }
 }
 
@@ -66,20 +70,26 @@ export function ActivityTimeline({
   return (
     <ol className="relative">
       {items.map((item, i) => {
-        const Icon = ICONS[item.kind]
+        const resolved = item.kind === 'alerta' && item.data.status === 'resuelta'
+        const Icon = resolved ? IconCheck : ICONS[item.kind]
+        const title = item.kind === 'alerta' ? String(item.data.title) : TITLES[item.kind]
         return (
           <li key={`${item.kind}-${item.id}`} className="relative flex gap-4 pb-6 last:pb-0">
             {i < items.length - 1 && (
               <span className="absolute top-11 bottom-0 left-[21px] w-px bg-line" aria-hidden />
             )}
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-card text-ink-2">
+            <span
+              className={`grid size-11 shrink-0 place-items-center rounded-xl border bg-card ${
+                item.kind === 'alerta' && !resolved ? 'border-warn/40 text-warn' : 'border-line text-ink-2'
+              }`}
+            >
               <Icon />
             </span>
             <div className="min-w-0 flex-1 pt-1">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-[15px]">
-                  <span className="font-medium">{TITLES[item.kind]}</span>
-                  {showPlant && item.plant_number != null && (
+                  <span className="font-medium">{title}</span>
+                  {showPlant && item.kind !== 'alerta' && item.plant_number != null && (
                     <span className="text-muted"> · Planta {pad2(item.plant_number)}</span>
                   )}
                 </p>

@@ -107,3 +107,21 @@ export function CanopyMark({ size = 22, ...props }: IconProps & { size?: number 
     </svg>
   )
 }
+
+export const IconAlert = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 4 21 19.5H3Z" />
+    <path d="M12 10v4.5M12 17.2v.3" />
+  </Svg>
+)
+export const IconCheck = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Svg>
+)
+export const IconSend = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M20.5 3.5 3.5 10.5l7 3 3 7Z" />
+    <path d="m10.5 13.5 4-4" />
+  </Svg>
+)

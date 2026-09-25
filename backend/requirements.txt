@@ -9,3 +9,5 @@ bcrypt==4.2.*
 python-multipart==0.0.*
 pillow==11.*
 paho-mqtt==2.1.*
+httpx==0.28.*
+tzdata

@@ -12,7 +12,7 @@ y su código original de Claude Design (de donde salen el ícono y las tipograf�
 | F0 · Base (monorepo, Docker Compose) | ✅ |
 | F1 · Bitácora manual | ✅ |
 | F2 · Ambiente (MQTT, TimescaleDB, simulador) | ✅ |
-| F3 · Alertas + Telegram | ⏳ |
+| F3 · Alertas + Telegram | ✅ |
 | F4 · ESP32 real | ⏳ |
 
 ## Estructura
@@ -37,6 +37,8 @@ docker compose up -d --build
 - Las migraciones se aplican solas al arrancar el backend.
 - Datos persistentes en volúmenes: `db-data` (Postgres), `uploads` (fotos) y `mosquitto-data`.
 - HTTPS con Tailscale: `tailscale serve --bg 8080`, y en `.env` pon `COOKIE_SECURE=true`.
+- Telegram: crea un bot con `@BotFather`, pon `TELEGRAM_BOT_TOKEN` en `.env` y vincula tu chat desde *Ajustes → Telegram*.
+  Comandos del bot: `/estado` y `/resumen`.
 
 ### Respaldo rápido
 
@@ -107,4 +109,7 @@ La documentación interactiva de la API está en `http://localhost:8000/docs`.
 - **Fotos**: se reducen a un máximo de 2048 px y se guardan como JPEG **sin EXIF** (sin ubicación GPS).
 - **Sesión**: cookie `httpOnly` con JWT (30 días). El acceso de red lo restringe Tailscale.
 - **Lecturas**: hypertable de TimescaleDB, comprimida después de 14 días. Las gráficas usan promedios por intervalo (`time_bucket`).
+- **Alertas sin ruido**: un valor debe estar fuera de rango 3 min seguidos para avisar, y otros 3 min dentro para cerrarse.
+  El VPD solo se vigila con luces encendidas (lux ≥ 1000).
+- **Telegram sin exponer nada**: el bot usa long polling, así que no necesita URL pública y funciona detrás de Tailscale.
 - **Nada se pierde**: el backend tiene sesión persistente en el broker, y lo que llega mientras está caído se procesa al volver.

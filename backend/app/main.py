@@ -5,13 +5,16 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from sqlalchemy import select
 
+from app.alerts import handle_command
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import User
+from app.jobs import jobs
 from app.live import hub
 from app.mqtt import bridge
-from app.routers import auth, devices, environment, notes, plants, reservoir, spaces
+from app.routers import alerts, auth, devices, environment, notes, plants, reservoir, spaces
 from app.security import hash_password
+from app.telegram import bot
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
 log = logging.getLogger("canopy")
@@ -35,13 +38,23 @@ def bootstrap_admin() -> None:
         log.info("Usuario inicial creado: %s", settings.admin_email)
 
 
+def telegram_command(chat_id: str, text: str) -> str | None:
+    with SessionLocal() as db:
+        return handle_command(db, chat_id, text)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     get_settings().upload_dir.mkdir(parents=True, exist_ok=True)
     bootstrap_admin()
     hub.loop = asyncio.get_running_loop()
     bridge.start()
+    bot.on_command = telegram_command
+    bot.start()
+    jobs.start()
     yield
+    jobs.stop()
+    bot.stop()
     bridge.stop()
 
 
@@ -55,6 +68,7 @@ api.include_router(notes.router)
 api.include_router(reservoir.router)
 api.include_router(devices.router)
 api.include_router(environment.router)
+api.include_router(alerts.router)
 
 
 @api.get("/health", tags=["sistema"])

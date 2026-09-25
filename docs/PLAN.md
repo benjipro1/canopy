@@ -117,4 +117,12 @@ Lista de compra para F4 (se puede pedir ya y llega mientras se hace F1–F3): ES
     y vinculación de nodos en Ajustes. Contrato en `docs/MQTT.md`.
   - Nodos nuevos se autorregistran como "sin asignar".
   - El backend usa sesión MQTT persistente: con el backend caído no se pierden lecturas (probado con 2 880).
+- **2026-09-25 · F3 lista.**
+  - Rangos por espacio, con VPD por etapa y valores sugeridos. Alertas con histéresis de 3 min.
+  - Sensor desconectado, recordatorio de riego y resumen diario por Telegram a la hora local.
+  - Bot con `/estado` y `/resumen`, y vinculación por enlace `t.me/<bot>?start=<código>`.
+  - Probado de punta a punta con el simulador: 31 °C sostenidos → alerta a los 3 min; vuelta a lo normal → cerrada a los 3 min;
+    nodo apagado → "sin reportar"; reconexión → cerrada.
+  - Decisión nueva: el VPD no se vigila con luces apagadas (la prueba mostró que avisaría todas las noches).
+  - Pendiente: probar con un bot real (falta el token de @BotFather).
 - Siguiente: **F4 anticipada**. Prestan un ESP32; definir el firmware según los sensores que traiga. Después, F3 (alertas).

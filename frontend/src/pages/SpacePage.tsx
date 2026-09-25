@@ -1,10 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import { ActiveAlerts } from '../components/ActiveAlerts'
 import { ActivityTimeline } from '../components/ActivityTimeline'
+import { AlertSettingsForm } from '../components/AlertSettingsForm'
 import { EnvironmentCard } from '../components/EnvironmentCard'
 import { NoteForm, PlantForm, ReservoirForm, StageForm, WateringForm } from '../components/forms'
 import {
+  IconAlert,
   IconDrop,
   IconFlask,
   IconMore,
@@ -27,7 +30,7 @@ import {
 import { api } from '../lib/api'
 import { SYSTEM_LABEL, dayOf, stageLabel } from '../lib/format'
 
-type SheetKind = 'registrar' | 'riego' | 'nota' | 'tanque' | 'planta' | 'etapa' | 'opciones'
+type SheetKind = 'registrar' | 'riego' | 'nota' | 'tanque' | 'planta' | 'etapa' | 'opciones' | 'alertas'
 
 const SHEET_TITLES: Record<SheetKind, string> = {
   registrar: 'Registrar',
@@ -37,6 +40,7 @@ const SHEET_TITLES: Record<SheetKind, string> = {
   planta: 'Nueva planta',
   etapa: 'Cambiar etapa del espacio',
   opciones: 'Opciones del espacio',
+  alertas: 'Rangos y alertas',
 }
 
 export function SpacePage() {
@@ -104,6 +108,8 @@ export function SpacePage() {
         </RoundButton>
       </header>
 
+      <ActiveAlerts spaceId={spaceId} />
+
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-start">
         <div className="flex flex-col gap-8">
           <EnvironmentCard spaceId={spaceId} env={environment.data} />
@@ -169,10 +175,14 @@ export function SpacePage() {
         {sheet === 'etapa' && (
           <StageForm target={{ kind: 'space', id: spaceId }} current={s.stage} onDone={close} />
         )}
+        {sheet === 'alertas' && <AlertSettingsForm spaceId={spaceId} onDone={close} />}
         {sheet === 'opciones' && (
           <div className="flex flex-col gap-3">
             <Button variant="secondary" onClick={() => setSheet('etapa')}>
               <IconSprout width={16} height={16} /> Cambiar etapa
+            </Button>
+            <Button variant="secondary" onClick={() => setSheet('alertas')}>
+              <IconAlert width={16} height={16} /> Rangos y alertas
             </Button>
             <Button variant="secondary" disabled={archive.isPending} onClick={() => archive.mutate()}>
               Archivar espacio

@@ -5,10 +5,11 @@ from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from sqlalchemy import func, literal_column, select
 from sqlalchemy.orm import Session
 
+from app.alerts import effective_ranges
 from app.db import SessionLocal, get_db, utcnow
 from app.live import hub
 from app.models import Device, Reading, Space, User
-from app.schemas import DeviceOut, EnvironmentOut, ReadingOut, SeriesOut, SeriesPoint
+from app.schemas import DeviceOut, EnvironmentOut, RangeOut, ReadingOut, SeriesOut, SeriesPoint
 from app.security import COOKIE_NAME, current_user, user_from_token
 from app.services import get_space
 
@@ -37,6 +38,7 @@ def environment(space_id: int, db: Session = Depends(get_db), user: User = Depen
     return EnvironmentOut(
         reading=ReadingOut.model_validate(latest) if latest else None,
         devices=[DeviceOut.from_device(d) for d in devices],
+        ranges={m: RangeOut(min=lo, max=hi) for m, (lo, hi) in effective_ranges(db, space).items()},
     )
 
 

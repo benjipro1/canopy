@@ -31,6 +31,15 @@ class Settings(BaseSettings):
     leaf_temp_offset: float = 2.0  # °C que la hoja está por debajo del aire (para el VPD)
     device_offline_after_s: int = 180  # sin lecturas por este tiempo -> desconectado
 
+    # Alertas
+    alert_sustain_s: int = 180  # tiempo fuera (o de vuelta en) rango antes de abrir (o cerrar) una alerta
+    jobs_interval_s: int = 60  # cada cuánto corren las revisiones periódicas
+    # Con menos luz que esto se considera "luces apagadas": el VPD no se vigila (estomas cerrados)
+    lights_on_lux: float = 1000
+
+    # Telegram (sin token, las notificaciones quedan solo en el dashboard)
+    telegram_bot_token: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

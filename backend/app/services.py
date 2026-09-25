@@ -4,7 +4,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Plant, Space, StageEvent, User, Watering
+from app.models import Alert, AlertStatus, Plant, Space, StageEvent, User, Watering
 from app.schemas import PlantDetail, PlantSummary, SpaceDetail, SpaceOut, StageEventOut, WateringOut
 
 
@@ -73,6 +73,12 @@ def space_out(db: Session, space: Space) -> SpaceOut:
         plant_count=len(active),
         strain_count=len({p.strain.strip().lower() for p in active}),
         last_watering_at=last_watering_at,
+        active_alerts=db.scalar(
+            select(func.count(Alert.id)).where(
+                Alert.space_id == space.id, Alert.status == AlertStatus.activa
+            )
+        ),
+        watering_reminder_hours=space.watering_reminder_hours,
     )
 
 

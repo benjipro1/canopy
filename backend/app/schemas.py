@@ -1,11 +1,11 @@
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.config import get_settings
 from app.db import utcnow
-from app.models import Device, ReservoirKind, Stage, SystemType
+from app.models import AlertKind, AlertStatus, Device, Metric, ReservoirKind, Stage, SystemType
 
 EC = Field(default=None, ge=0, le=20)  # mS/cm
 PH = Field(default=None, ge=0, le=14)
@@ -55,6 +55,8 @@ class SpaceOut(ORM):
     plant_count: int = 0
     strain_count: int = 0
     last_watering_at: datetime | None = None
+    active_alerts: int = 0
+    watering_reminder_hours: int | None = None
 
 
 # --- Riegos ---
@@ -171,7 +173,7 @@ class ReservoirOut(ORM):
 
 # --- Actividad ---
 class ActivityItem(BaseModel):
-    kind: Literal["riego", "nota", "tanque", "etapa"]
+    kind: Literal["riego", "nota", "tanque", "etapa", "alerta"]
     id: int
     at: datetime
     plant_id: int | None = None
@@ -223,6 +225,7 @@ class DeviceUpdate(BaseModel):
 class EnvironmentOut(BaseModel):
     reading: ReadingOut | None
     devices: list[DeviceOut]
+    ranges: dict[str, "RangeOut"] = {}
 
 
 class SeriesPoint(BaseModel):
@@ -238,3 +241,83 @@ class SeriesOut(BaseModel):
     since: datetime
     bucket_seconds: int
     points: list[SeriesPoint]
+
+
+# --- Alertas ---
+class RangeOut(BaseModel):
+    min: float | None
+    max: float | None
+
+
+class AlertRuleIn(BaseModel):
+    metric: Metric
+    stage: Stage | None = None
+    min: float | None = None
+    max: float | None = None
+
+    @model_validator(mode="after")
+    def check_range(self):
+        if self.min is None and self.max is None:
+            raise ValueError("Define al menos un mínimo o un máximo")
+        if self.min is not None and self.max is not None and self.min >= self.max:
+            raise ValueError("El mínimo debe ser menor que el máximo")
+        return self
+
+
+class AlertRuleOut(ORM):
+    id: int
+    metric: Metric
+    stage: Stage | None
+    min: float | None
+    max: float | None
+
+
+class AlertSettingsIn(BaseModel):
+    rules: list[AlertRuleIn]
+    watering_reminder_hours: int | None = Field(default=None, ge=1, le=720)
+
+
+class AlertSettingsOut(BaseModel):
+    rules: list[AlertRuleOut]
+    watering_reminder_hours: int | None
+    current: dict[str, RangeOut]  # rango vigente según la etapa actual del espacio
+
+
+class AlertOut(BaseModel):
+    id: int
+    space_id: int
+    kind: AlertKind
+    status: AlertStatus
+    metric: Metric | None
+    direction: str | None
+    value: float | None
+    peak: float | None
+    threshold: float | None
+    plant_id: int | None
+    started_at: datetime
+    confirmed_at: datetime | None
+    ended_at: datetime | None
+    title: str
+    detail: str
+
+
+# --- Notificaciones ---
+class NotificationsOut(BaseModel):
+    telegram_configured: bool
+    bot_username: str | None
+    linked: bool
+    summary_hour: int | None
+    timezone: str
+
+
+class NotificationsUpdate(BaseModel):
+    summary_hour: int | None = Field(default=None, ge=0, le=23)
+    timezone: str | None = Field(default=None, max_length=64)
+
+
+class TelegramLinkOut(BaseModel):
+    code: str
+    url: str | None
+
+
+EnvironmentOut.model_rebuild()

@@ -26,6 +26,7 @@
   --color-forest-line: #2f4238;
   --color-forest-muted: #7f9186;
   --color-leaf: #9fd19b; /* punto "en rango" */
+  --color-caution: #e6b95c; /* fuera de rango, sobre fondo oscuro */
   --color-brand: #2d4a3e; /* marca (diseño original) */
 
   --color-accent: #2e7d55; /* acción primaria y serie "entrada" */

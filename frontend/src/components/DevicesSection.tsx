@@ -34,7 +34,7 @@ function DeviceRow({ device, spaces }: { device: Device; spaces: Space[] }) {
               aria-label={device.online ? 'En línea' : 'Desconectado'}
             />
             <span className="font-medium">{device.name ?? device.device_id}</span>
-            {!device.claimed && <Chip className="border-ochre/40 bg-ochre/10 text-ochre">Nuevo</Chip>}
+            {!device.claimed && <Chip className="border-warn/40 bg-warn/10 text-warn">Nuevo</Chip>}
           </p>
           <p className="mt-1 font-mono text-xs text-muted">
             {device.device_id}
