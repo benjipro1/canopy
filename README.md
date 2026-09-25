@@ -13,7 +13,7 @@ y su código original de Claude Design (de donde salen el ícono y las tipograf�
 | F1 · Bitácora manual | ✅ |
 | F2 · Ambiente (MQTT, TimescaleDB, simulador) | ✅ |
 | F3 · Alertas + Telegram | ✅ |
-| F4 · ESP32 real | ⏳ |
+| F4 · Nodo real (ESP32 / Uno R4 WiFi) | 🟡 firmware listo, probado en demo; faltan sensores |
 
 ## Estructura
 
@@ -22,6 +22,7 @@ backend/     FastAPI + SQLAlchemy + Alembic (Python 3.13)
 frontend/    React + Vite + TypeScript + Tailwind
 mosquitto/   Broker MQTT (ESP32 y simulador)
 tools/       simulator.py: nodo ESP32 simulado
+firmware/    PlatformIO: ESP32 DevKit y Arduino Uno R4 WiFi (ver firmware/README.md)
 docs/        Plan, contrato MQTT, mockups y diseño original
 ```
 
@@ -48,7 +49,7 @@ docker compose exec db pg_dump -U canopy canopy > respaldo.sql
 
 ## Desarrollo local
 
-**Base de datos y broker** en Docker (Postgres queda en `127.0.0.1:55432`):
+**Base de datos y broker** en Docker (Postgres queda en `127.0.0.1:15432`):
 
 ```bash
 cp .env.example .env
@@ -58,7 +59,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db mosquitt
 **Backend**. Sin `DATABASE_URL` usa SQLite, y sin `MQTT_HOST` no recibe sensores. En `backend/.env`:
 
 ```
-DATABASE_URL=postgresql+psycopg://canopy:<POSTGRES_PASSWORD>@127.0.0.1:55432/canopy
+DATABASE_URL=postgresql+psycopg://canopy:<POSTGRES_PASSWORD>@127.0.0.1:15432/canopy
 MQTT_HOST=127.0.0.1
 MQTT_USER=canopy
 MQTT_PASSWORD=<MQTT_PASSWORD>

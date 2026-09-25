@@ -8,12 +8,14 @@
 import logging
 import queue
 import secrets
+import ssl
 import threading
 import time
 from collections.abc import Callable
 from datetime import datetime, timedelta
 
 import httpx
+import truststore
 
 from app.config import get_settings
 from app.db import utcnow
@@ -21,6 +23,10 @@ from app.db import utcnow
 log = logging.getLogger("canopy.telegram")
 
 LINK_CODE_TTL = timedelta(minutes=15)
+
+# Usa los certificados del sistema operativo (almacén de Windows, /etc/ssl en Linux) en vez de los de
+# certifi: así funciona también si un antivirus inspecciona HTTPS (p. ej. Avast), sin desactivar la verificación.
+TLS = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
 
 class TelegramBot:
@@ -39,6 +45,12 @@ class TelegramBot:
 
     def _url(self, method: str) -> str:
         return f"https://api.telegram.org/bot{get_settings().telegram_bot_token}/{method}"
+
+    @staticmethod
+    def _redact(error: object) -> str:
+        """Texto de un error sin el token (los errores de httpx pueden incluir la URL)."""
+        token = get_settings().telegram_bot_token or ""
+        return str(error).replace(token, "***") if token else str(error)
 
     # --- ciclo de vida ---
     def start(self) -> None:
@@ -63,7 +75,7 @@ class TelegramBot:
             self._outbox.put((chat_id, text))
 
     def _send_loop(self) -> None:
-        with httpx.Client(timeout=15) as client:
+        with httpx.Client(timeout=15, verify=TLS) as client:
             while not self._stop.is_set():
                 item = self._outbox.get()
                 if item is None:
@@ -87,7 +99,7 @@ class TelegramBot:
                             log.warning("Telegram rechazó el mensaje: %s", res.text[:200])
                         break
                     except httpx.HTTPError as exc:
-                        log.warning("Error enviando a Telegram (intento %s): %s", attempt + 1, exc)
+                        log.warning("Error enviando a Telegram (intento %s): %s", attempt + 1, self._redact(exc))
                         time.sleep(2**attempt)
 
     # --- vinculación ---
@@ -111,7 +123,7 @@ class TelegramBot:
     # --- recepción ---
     def _poll_loop(self) -> None:
         offset = 0
-        with httpx.Client(timeout=40) as client:
+        with httpx.Client(timeout=40, verify=TLS) as client:
             while not self._stop.is_set():
                 try:
                     if self.username is None:
@@ -132,7 +144,7 @@ class TelegramBot:
                             if reply:
                                 self.send(chat_id, reply)
                 except (httpx.HTTPError, KeyError, ValueError) as exc:
-                    log.warning("Telegram getUpdates falló: %s", exc)
+                    log.warning("Telegram getUpdates falló: %s", self._redact(exc))
                     self._stop.wait(10)
                 except Exception:
                     log.exception("Error procesando mensaje de Telegram")

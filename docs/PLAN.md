@@ -125,4 +125,17 @@ Lista de compra para F4 (se puede pedir ya y llega mientras se hace F1–F3): ES
     nodo apagado → "sin reportar"; reconexión → cerrada.
   - Decisión nueva: el VPD no se vigila con luces apagadas (la prueba mostró que avisaría todas las noches).
   - Pendiente: probar con un bot real (falta el token de @BotFather).
-- Siguiente: **F4 anticipada**. Prestan un ESP32; definir el firmware según los sensores que traiga. Después, F3 (alertas).
+- **2026-09-25 · F4 en curso.**
+  - Firmware PlatformIO para dos placas con código común (sensores, buffer, JSON):
+    - **ESP32 DevKit**: portal WiFi para configurarlo.
+    - **Arduino Uno R4 WiFi**: se configura en `secrets.h` y muestra el estado en la matriz de LEDs.
+  - Detecta solos SHT4x, SHT3x, AHT20, BME280 y BH1750 (también en el conector Qwiic del R4); el DHT22 va por pin.
+  - Probado en la red DUOC_IoT con el R4 en modo demo: WiFi → MQTT → backend → dashboard.
+  - Hallazgos:
+    - El ESP32 prestado no se detectó por USB (probable cable solo de carga).
+    - El R4 y el ESP32 solo usan 2.4 GHz.
+    - DUOC_IoT bloquea NTP, así que el arranque ya no espera la hora.
+    - Windows reserva rangos de puertos altos al reiniciar: Postgres de desarrollo pasó a 15432.
+    - Avast intercepta HTTPS: el backend (Telegram) y PlatformIO usan los certificados de Windows.
+  - Falta: probar con sensores reales.
+- Siguiente: sensores reales en el nodo y despliegue en el servidor. Prestan un ESP32; definir el firmware según los sensores que traiga. Después, F3 (alertas).

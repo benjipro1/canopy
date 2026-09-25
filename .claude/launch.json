@@ -6,7 +6,7 @@
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
       "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--port", "8000"],
       "env": {
-        "DATABASE_URL": "postgresql+psycopg://canopy:canopy-dev@127.0.0.1:55432/canopy",
+        "DATABASE_URL": "postgresql+psycopg://canopy:canopy-dev@127.0.0.1:15432/canopy",
         "UPLOAD_DIR": "./backend/uploads",
         "ADMIN_EMAIL": "admin@canopy.local",
         "ADMIN_PASSWORD": "canopy-dev",

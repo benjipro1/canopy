@@ -22,3 +22,7 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# PlatformIO
+firmware/.pio/
+firmware/include/secrets.h

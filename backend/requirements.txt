@@ -11,3 +11,4 @@ pillow==11.*
 paho-mqtt==2.1.*
 httpx==0.28.*
 tzdata
+truststore

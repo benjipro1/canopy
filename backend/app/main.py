@@ -17,6 +17,9 @@ from app.security import hash_password
 from app.telegram import bot
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
+# httpx registra cada URL, y las de Telegram llevan el token del bot: nunca deben ir al log
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 log = logging.getLogger("canopy")
 
 

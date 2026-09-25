@@ -197,3 +197,15 @@ def test_vpd_ignored_with_lights_off(client, space, sent):
     ingest(t + 10 * MIN, temp=21, rh=70, lux=0)  # se apagan: se cierra sin avisar
     assert alerts(kind="rango")[0].status == AlertStatus.resuelta
     assert len(sent) == 1
+
+
+def test_telegram_token_never_logged(monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "telegram_bot_token", "123:SECRETO")
+    assert "SECRETO" not in bot._redact("GET https://api.telegram.org/bot123:SECRETO/getMe failed")
+    import logging
+
+    import app.main  # noqa: F401  (configura los loggers)
+
+    assert logging.getLogger("httpx").getEffectiveLevel() >= logging.WARNING
