@@ -42,9 +42,21 @@ feat: exportar riegos y lecturas a CSV
 fix: devolver 422 en PATCH con null en campos obligatorios
 ```
 
+## Protección de `main` (GitHub)
+
+`main` solo acepta cambios por **pull request**, y solo cuando los 5 jobs del CI están en verde
+y la rama está al día con `main`. La regla también aplica a los administradores. No se permiten
+force push ni borrar la rama. No hace falta aprobación de otra persona.
+
+Los nombres de los jobs de `.github/workflows/ci.yml` son los checks requeridos. Si renombras uno,
+actualiza la regla en *Settings → Branches* o el PR quedará esperando un check que nunca llega.
+
 ## Publicar una versión
 
-1. `develop` está en verde (pruebas, lint y build).
-2. `git switch main && git merge --no-ff develop`
-3. Etiqueta la versión: `git tag -a v0.5.0 -m "F4 desplegado"` y `git push origin main --tags`.
-4. Portainer vuelve a desplegar el stack desde `main` (con el webhook o la actualización automática del stack Git).
+1. `develop` está en verde en el CI.
+2. Abre el PR de la versión: `gh pr create --base main --head develop --title "Versión v0.5.0"`.
+3. Cuando el CI pase, fusiónalo con *merge commit*: `gh pr merge --merge`.
+4. Etiqueta la versión sobre `main`: `git switch main && git pull && git tag -a v0.5.0 -m "F4 desplegado" && git push origin v0.5.0`.
+5. Portainer vuelve a desplegar el stack desde `main` (con el webhook o la actualización automática del stack Git).
+
+Un `hotfix/` sigue el mismo camino: PR hacia `main` y luego `git merge --no-ff` de la rama en `develop`.
