@@ -16,6 +16,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
 
+# Los `name:` de los jobs son los checks requeridos por la protección de main
+# (ver docs/FLUJO-GIT.md). Si cambias uno, actualiza también la regla en GitHub.
 jobs:
   backend:
     name: Backend · pytest
