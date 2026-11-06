@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "frontend/package.json": {
-    "mtime": 1790219811.9819908,
-    "seen": 1793938731.3893023,
-    "ast_hash": "3b26215b7ec65f04ca6087e45ad6fdd2",
+    "mtime": 1793943726.021892,
+    "seen": 1793944093.8573084,
+    "ast_hash": "dce85daaaf98f6c790ff23da8d0e38bb",
     "semantic_hash": ""
   },
   "frontend/src/App.tsx": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793940017.9384005,
-    "seen": 1793940352.3507223,
-    "ast_hash": "82e3e2cddb2771fc38d861e358b0f652",
+    "mtime": 1793940365.808703,
+    "seen": 1793944093.8574207,
+    "ast_hash": "8b4fb7bcb5509facf4b5d3b56ec95c12",
     "semantic_hash": ""
   },
   "backend/requirements-dev.txt": {
@@ -657,6 +657,12 @@
     "mtime": 1793939664.9547913,
     "seen": 1793940352.3507323,
     "ast_hash": "0118329aab72d519d8b0c8f37584027c",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1793943725.067997,
+    "seen": 1793944093.8570604,
+    "ast_hash": "f5b617068341a4ec2c185456562e9d76",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

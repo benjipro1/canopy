@@ -1,0 +1,148 @@
+# CI de Canopy: pruebas del backend, migraciones sobre TimescaleDB real,
+# lint y build del frontend, compilación del firmware y build de las imágenes Docker.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# En ramas de trabajo un push nuevo cancela el run anterior;
+# en main y develop cada commit conserva su resultado.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
+
+jobs:
+  backend:
+    name: Backend · pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: backend/.python-version
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  migrations:
+    name: Backend · migraciones en TimescaleDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        # Misma imagen que docker-compose.yml
+        image: timescale/timescaledb:latest-pg16
+        env:
+          POSTGRES_USER: canopy
+          POSTGRES_PASSWORD: canopy-ci
+          POSTGRES_DB: canopy
+        ports:
+          - 5432:5432
+        # -h fuerza TCP: no da "healthy" mientras corre el servidor temporal de inicialización
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U canopy -d canopy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://canopy:canopy-ci@127.0.0.1:5432/canopy
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: backend/.python-version
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: Aplicar todas las migraciones
+        run: alembic upgrade head
+      - name: Los modelos coinciden con las migraciones
+        run: alembic check
+      - name: Ida y vuelta (downgrade base → upgrade head)
+        run: |
+          alembic downgrade base
+          alembic upgrade head
+
+  frontend:
+    name: Frontend · lint, tipos y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Misma versión que frontend/Dockerfile
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  firmware:
+    name: Firmware · PlatformIO (4 entornos)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLATFORMIO_VERSION: "6.2.0"
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # run_id en la clave: la caché se renueva en cada run y restore-keys trae la más reciente
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.platformio/packages
+            ~/.platformio/platforms
+            ~/.platformio/.cache
+            firmware/.pio/libdeps
+          key: pio-${{ runner.os }}-${{ env.PLATFORMIO_VERSION }}-${{ hashFiles('firmware/platformio.ini') }}-${{ github.run_id }}
+          restore-keys: |
+            pio-${{ runner.os }}-${{ env.PLATFORMIO_VERSION }}-${{ hashFiles('firmware/platformio.ini') }}-
+            pio-${{ runner.os }}-${{ env.PLATFORMIO_VERSION }}-
+      - run: pip install "platformio==${PLATFORMIO_VERSION}"
+      - name: secrets.h de ejemplo (el real no se versiona)
+        run: cp include/secrets.example.h include/secrets.h
+      - run: pio run -e esp32dev -e esp32dev-demo -e unor4wifi -e unor4wifi-demo
+
+  docker:
+    name: Docker · compose build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Valores ficticios: el compose interpola variables de .env, que no se versiona
+    env:
+      POSTGRES_USER: canopy
+      POSTGRES_PASSWORD: canopy-ci
+      POSTGRES_DB: canopy
+      MQTT_USER: canopy
+      MQTT_PASSWORD: canopy-ci
+      SECRET_KEY: ci-solo-para-build-no-es-un-secreto-real-000000
+      ADMIN_EMAIL: ci@canopy.test
+      ADMIN_PASSWORD: canopy-ci
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validar docker-compose.yml (el que usa Portainer)
+        run: docker compose config -q
+      - run: docker compose build
