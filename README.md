@@ -58,7 +58,7 @@ cp .env.example .env
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db mosquitto
 ```
 
-**Backend**. Sin `DATABASE_URL` usa SQLite, y sin `MQTT_HOST` no recibe sensores. En `backend/.env`:
+**Backend** (Python 3.13, igual que la imagen de Docker; se instala con [uv](https://docs.astral.sh/uv/): `uv python install 3.13`). Sin `DATABASE_URL` usa SQLite, y sin `MQTT_HOST` no recibe sensores. En `backend/.env`:
 
 ```
 DATABASE_URL=postgresql+psycopg://canopy:<POSTGRES_PASSWORD>@127.0.0.1:15432/canopy
@@ -73,8 +73,8 @@ ADMIN_PASSWORD=canopy-dev
 
 ```bash
 cd backend
-python -m venv .venv
-.venv/Scripts/pip install -r requirements-dev.txt   # Linux/macOS: .venv/bin/pip
+uv venv --python 3.13 .venv                          # versión fijada en backend/.python-version
+uv pip install --python .venv/Scripts/python.exe -r requirements-dev.txt   # Linux/macOS: .venv/bin/python
 .venv/Scripts/alembic upgrade head
 .venv/Scripts/uvicorn app.main:app --reload
 ```
