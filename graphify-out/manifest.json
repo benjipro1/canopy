@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   ".claude/settings.json": {
-    "mtime": 1793938704.708628,
-    "seen": 1793938731.3888793,
+    "mtime": 1793939664.940619,
+    "seen": 1793940352.3505692,
     "ast_hash": "006012ec5a3dce23a1175d927b6408ad",
     "semantic_hash": ""
   },
@@ -564,21 +564,21 @@
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
-    "mtime": 1793938704.6965814,
-    "seen": 1793938731.3894143,
-    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "mtime": 1793939664.9396179,
+    "seen": 1793940352.350719,
+    "ast_hash": "c232166e6492ba1ed955030b16979b05",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1793938704.7076278,
-    "seen": 1793938731.389418,
-    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
+    "mtime": 1793939689.201664,
+    "seen": 1793940352.350721,
+    "ast_hash": "b69b37be18779ef255ca1622245865f0",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1790355781.2046523,
-    "seen": 1793938731.3894212,
-    "ast_hash": "a1c46f3e701d9b3302d1a7b31b252cb9",
+    "mtime": 1793940017.9384005,
+    "seen": 1793940352.3507223,
+    "ast_hash": "82e3e2cddb2771fc38d861e358b0f652",
     "semantic_hash": ""
   },
   "backend/requirements-dev.txt": {
@@ -645,6 +645,18 @@
     "mtime": 1790219730.0175033,
     "seen": 1793938731.3894577,
     "ast_hash": "7b4f55c6843ed7d74305ae9d46115d80",
+    "semantic_hash": ""
+  },
+  "docs/FLUJO-GIT.md": {
+    "mtime": 1793939689.2041757,
+    "seen": 1793940352.3507273,
+    "ast_hash": "f549bb2d5f63c1a0837e189dc10fa81c",
+    "semantic_hash": ""
+  },
+  "docs/ROADMAP.md": {
+    "mtime": 1793939664.9547913,
+    "seen": 1793940352.3507323,
+    "ast_hash": "0118329aab72d519d8b0c8f37584027c",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
