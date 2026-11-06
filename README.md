@@ -26,6 +26,8 @@ firmware/    PlatformIO: ESP32 DevKit y Arduino Uno R4 WiFi (ver firmware/README
 docs/        Plan, contrato MQTT, mockups y diseño original
 ```
 
+Ramas: `main` es lo desplegado y `develop` lo que está en desarrollo; ver [docs/FLUJO-GIT.md](docs/FLUJO-GIT.md).
+
 ## Desplegar en el servidor (Docker)
 
 ```bash
