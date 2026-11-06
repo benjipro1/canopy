@@ -26,3 +26,8 @@ Thumbs.db
 # PlatformIO
 firmware/.pio/
 firmware/include/secrets.h
+
+# graphify (el grafo se regenera con `graphify update .`)
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/graph.html
