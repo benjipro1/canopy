@@ -2,8 +2,10 @@ from datetime import timedelta
 
 import bcrypt
 import jwt
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import Depends, HTTPException, Request, Security, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
+from starlette.requests import HTTPConnection
 
 from app.config import get_settings
 from app.db import get_db, utcnow
@@ -37,8 +39,24 @@ def user_from_token(db: Session, token: str | None) -> User | None:
         return None
 
 
-def current_user(request: Request, db: Session = Depends(get_db)) -> User:
-    user = user_from_token(db, request.cookies.get(COOKIE_NAME))
+def connection_token(conn: HTTPConnection) -> str | None:
+    """Token de `Authorization: Bearer` (app nativa) o, si no viene, la cookie de sesión (web)."""
+    scheme, _, token = conn.headers.get("authorization", "").partition(" ")
+    if scheme.lower() == "bearer" and token:
+        return token
+    return conn.cookies.get(COOKIE_NAME)
+
+
+# Solo documenta el esquema Bearer en el OpenAPI; el token se lee en connection_token
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def current_user(
+    request: Request,
+    db: Session = Depends(get_db),
+    _: HTTPAuthorizationCredentials | None = Security(bearer_scheme),
+) -> User:
+    user = user_from_token(db, connection_token(request))
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "No autenticado")
     return user

@@ -10,7 +10,7 @@ from app.db import SessionLocal, get_db, utcnow
 from app.live import hub
 from app.models import Device, Reading, Space, User
 from app.schemas import DeviceOut, EnvironmentOut, RangeOut, ReadingOut, SeriesOut, SeriesPoint
-from app.security import COOKIE_NAME, current_user, user_from_token
+from app.security import connection_token, current_user, user_from_token
 from app.services import get_space
 
 router = APIRouter(tags=["ambiente"])
@@ -115,7 +115,7 @@ def readings(
 async def live(ws: WebSocket):
     """Eventos en vivo (lecturas nuevas y cambios de estado de nodos) para el usuario de la sesión."""
     with SessionLocal() as db:
-        user = user_from_token(db, ws.cookies.get(COOKIE_NAME))
+        user = user_from_token(db, connection_token(ws))
     if user is None:
         await ws.close(code=4401)
         return

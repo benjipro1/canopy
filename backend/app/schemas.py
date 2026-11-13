@@ -26,6 +26,12 @@ class UserOut(ORM):
     email: str
 
 
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int  # segundos
+
+
 # --- Espacios ---
 class SpaceIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
