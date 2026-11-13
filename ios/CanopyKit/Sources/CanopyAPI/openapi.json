@@ -2193,6 +2193,24 @@
         ],
         "title": "EnvironmentOut"
       },
+      "EnvironmentSummary": {
+        "properties": {
+          "reading": {
+            "$ref": "#/components/schemas/ReadingOut"
+          },
+          "sensor": {
+            "type": "string",
+            "enum": [
+              "en_linea",
+              "sin_reportar"
+            ],
+            "title": "Sensor"
+          }
+        },
+        "type": "object",
+        "title": "EnvironmentSummary",
+        "description": "Resumen para la lista de espacios: última lectura y estado de los nodos."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2815,6 +2833,9 @@
             "type": "integer",
             "title": "Watering Reminder Hours"
           },
+          "environment": {
+            "$ref": "#/components/schemas/EnvironmentSummary"
+          },
           "plants": {
             "items": {
               "$ref": "#/components/schemas/PlantSummary"
@@ -2831,6 +2852,7 @@
           "stage",
           "stage_started_at",
           "archived",
+          "environment",
           "plants"
         ],
         "title": "SpaceDetail"
@@ -2906,6 +2928,9 @@
           "watering_reminder_hours": {
             "type": "integer",
             "title": "Watering Reminder Hours"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/EnvironmentSummary"
           }
         },
         "type": "object",
@@ -2915,7 +2940,8 @@
           "system_type",
           "stage",
           "stage_started_at",
-          "archived"
+          "archived",
+          "environment"
         ],
         "title": "SpaceOut"
       },

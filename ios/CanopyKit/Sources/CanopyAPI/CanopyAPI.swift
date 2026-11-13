@@ -6,16 +6,18 @@ import OpenAPIURLSession
 public enum CanopyAPI {
     /// Cliente de la API. `baseURL` es el origen del servidor (por ejemplo `https://canopy.<tailnet>.ts.net`),
     /// sin `/api`: las rutas del esquema ya lo incluyen. `token` se lee en cada request.
+    /// `onUnauthorized` se llama cuando el servidor responde 401 a un request con token (sesión vencida).
     public static func client(
         baseURL: URL,
         token: @escaping @Sendable () -> String? = { nil },
+        onUnauthorized: @escaping @Sendable () -> Void = {},
         transport: any ClientTransport = URLSessionTransport()
     ) -> Client {
         Client(
             serverURL: baseURL,
             configuration: Configuration(dateTranscoder: FlexibleISO8601DateTranscoder()),
             transport: transport,
-            middlewares: [BearerMiddleware(token: token)]
+            middlewares: [BearerMiddleware(token: token, onUnauthorized: onUnauthorized)]
         )
     }
 }
@@ -40,9 +42,10 @@ public struct FlexibleISO8601DateTranscoder: DateTranscoder {
     }
 }
 
-/// Agrega `Authorization: Bearer <token>` cuando hay sesión.
+/// Agrega `Authorization: Bearer <token>` cuando hay sesión y avisa si el servidor lo rechaza.
 struct BearerMiddleware: ClientMiddleware {
     let token: @Sendable () -> String?
+    let onUnauthorized: @Sendable () -> Void
 
     func intercept(
         _ request: HTTPRequest,
@@ -52,9 +55,10 @@ struct BearerMiddleware: ClientMiddleware {
         next: @Sendable (HTTPRequest, HTTPBody?, URL) async throws -> (HTTPResponse, HTTPBody?)
     ) async throws -> (HTTPResponse, HTTPBody?) {
         var request = request
-        if let token = token() {
-            request.headerFields[.authorization] = "Bearer \(token)"
-        }
-        return try await next(request, body, baseURL)
+        guard let token = token() else { return try await next(request, body, baseURL) }
+        request.headerFields[.authorization] = "Bearer \(token)"
+        let (response, responseBody) = try await next(request, body, baseURL)
+        if response.status == .unauthorized { onUnauthorized() }
+        return (response, responseBody)
     }
 }

@@ -4,8 +4,18 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Alert, AlertStatus, Plant, Space, StageEvent, User, Watering
-from app.schemas import PlantDetail, PlantSummary, SpaceDetail, SpaceOut, StageEventOut, WateringOut
+from app.models import Alert, AlertStatus, Device, Plant, Reading, Space, StageEvent, User, Watering
+from app.schemas import (
+    DeviceOut,
+    EnvironmentSummary,
+    PlantDetail,
+    PlantSummary,
+    ReadingOut,
+    SpaceDetail,
+    SpaceOut,
+    StageEventOut,
+    WateringOut,
+)
 
 
 def not_found(what: str) -> HTTPException:
@@ -58,7 +68,31 @@ def plant_detail(plant: Plant) -> PlantDetail:
     )
 
 
-def space_out(db: Session, space: Space) -> SpaceOut:
+def environment_summaries(db: Session, space_ids: list[int]) -> dict[int, EnvironmentSummary]:
+    """Última lectura y estado de nodos de varios espacios en dos consultas (sin N+1)."""
+    # Subconsulta correlacionada: usa ix_readings_space_time para cada espacio en vez de
+    # agrupar todo el historial.
+    newest = select(func.max(Reading.time)).where(Reading.space_id == Space.id)
+    last = select(Space.id, newest.scalar_subquery().label("t")).where(Space.id.in_(space_ids))
+    last = last.subquery()
+    readings = db.scalars(
+        select(Reading).join(last, (Reading.space_id == last.c.id) & (Reading.time == last.c.t))
+    )
+    latest = {r.space_id: r for r in readings}
+    online: dict[int, bool] = {}
+    for device in db.scalars(select(Device).where(Device.space_id.in_(space_ids))):
+        is_online = DeviceOut.from_device(device).online
+        online[device.space_id] = online.get(device.space_id, False) or is_online
+    return {
+        sid: EnvironmentSummary(
+            reading=ReadingOut.model_validate(latest[sid]) if sid in latest else None,
+            sensor=None if sid not in online else "en_linea" if online[sid] else "sin_reportar",
+        )
+        for sid in space_ids
+    }
+
+
+def space_out(db: Session, space: Space, environment: EnvironmentSummary | None = None) -> SpaceOut:
     active = [p for p in space.plants if p.active]
     last_watering_at = db.scalar(
         select(func.max(Watering.at)).join(Plant).where(Plant.space_id == space.id)
@@ -79,6 +113,7 @@ def space_out(db: Session, space: Space) -> SpaceOut:
             )
         ),
         watering_reminder_hours=space.watering_reminder_hours,
+        environment=environment or environment_summaries(db, [space.id])[space.id],
     )
 
 

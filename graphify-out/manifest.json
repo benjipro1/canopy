@@ -1,7 +1,7 @@
 {
   ".claude/launch.json": {
-    "mtime": 1794600508.076426,
-    "seen": 1794600769.822125,
+    "mtime": 1794601958.44339,
+    "seen": 1794601992.711201,
     "ast_hash": "acb154b57a125b3f372243721a13d29a",
     "semantic_hash": ""
   },
@@ -144,15 +144,15 @@
     "semantic_hash": ""
   },
   "backend/app/routers/spaces.py": {
-    "mtime": 1794595092.834342,
-    "seen": 1794599109.550876,
-    "ast_hash": "7ebfcacfb603072ccd5bd68ddd12aee7",
+    "mtime": 1794601276.1349087,
+    "seen": 1794601992.711234,
+    "ast_hash": "f3d9bdfcb9d87abb0030a7ffd2359233",
     "semantic_hash": ""
   },
   "backend/app/schemas.py": {
-    "mtime": 1794599056.953014,
-    "seen": 1794599109.5508769,
-    "ast_hash": "68f5c94d80d10ccf1952bd257f570e93",
+    "mtime": 1794601276.1340904,
+    "seen": 1794601992.711235,
+    "ast_hash": "75be7e80a54b23a0bf9a7ab5e569a300",
     "semantic_hash": ""
   },
   "backend/app/security.py": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "backend/app/services.py": {
-    "mtime": 1794595092.8347292,
-    "seen": 1794599109.550879,
-    "ast_hash": "b339589bb365788d0125624836c4a8f8",
+    "mtime": 1794601289.170218,
+    "seen": 1794601992.7112372,
+    "ast_hash": "0879003c4bcfa26a543b7f5febe0ce8b",
     "semantic_hash": ""
   },
   "backend/app/telegram.py": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "backend/tests/test_ambiente.py": {
-    "mtime": 1794595092.8359106,
-    "seen": 1794599109.5508852,
-    "ast_hash": "39bc2881a7acd7d1dc6d40e3f460cd6d",
+    "mtime": 1794601316.7658646,
+    "seen": 1794601992.711244,
+    "ast_hash": "2d5f47e3e190e455f0cfce7378d2de32",
     "semantic_hash": ""
   },
   "backend/tests/test_auth.py": {
@@ -684,15 +684,9 @@
     "semantic_hash": ""
   },
   "ios/Canopy/CanopyApp.swift": {
-    "mtime": 1794600378.7973382,
-    "seen": 1794600769.822239,
-    "ast_hash": "aebc5a98b578cf1c2faede65376586a4",
-    "semantic_hash": ""
-  },
-  "ios/Canopy/ConnectionView.swift": {
-    "mtime": 1794600618.5851672,
-    "seen": 1794600769.82224,
-    "ast_hash": "d752c9d3717e09998e79f64e72d8d0c6",
+    "mtime": 1794601581.9007545,
+    "seen": 1794601992.7113202,
+    "ast_hash": "60817559e1b1643899ce898550c16b18",
     "semantic_hash": ""
   },
   "ios/CanopyKit/Package.swift": {
@@ -702,9 +696,9 @@
     "semantic_hash": ""
   },
   "ios/CanopyKit/Sources/CanopyAPI/CanopyAPI.swift": {
-    "mtime": 1794600185.4905949,
-    "seen": 1794600769.822242,
-    "ast_hash": "274a6676de41174aa52e9a133bf7bc51",
+    "mtime": 1794601408.5674255,
+    "seen": 1794601992.71133,
+    "ast_hash": "e74f165dac26397f44960b51e136a03e",
     "semantic_hash": ""
   },
   "ios/CanopyKit/Sources/CanopyAPI/openapi-generator-config.yaml": {
@@ -714,9 +708,9 @@
     "semantic_hash": ""
   },
   "ios/CanopyKit/Sources/CanopyAPI/openapi.json": {
-    "mtime": 1794600366.2758954,
-    "seen": 1794600769.8222442,
-    "ast_hash": "6a83b12cd1b93b7566c2018232f96522",
+    "mtime": 1794601329.6618414,
+    "seen": 1794601992.711334,
+    "ast_hash": "d059c906c653145070e5d513d8c4945b",
     "semantic_hash": ""
   },
   "ios/CanopyKit/Tests/CanopyAPITests/CanopyAPITests.swift": {
@@ -729,6 +723,60 @@
     "mtime": 1794600364.5868428,
     "seen": 1794600769.8222458,
     "ast_hash": "a0626e4c46ea5d4b3e6bf756222aa882",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/Components.swift": {
+    "mtime": 1794601548.598267,
+    "seen": 1794601992.711322,
+    "ast_hash": "467a9f1e0185993906f5d1d67a5564e7",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/Keychain.swift": {
+    "mtime": 1794601548.5926542,
+    "seen": 1794601992.7113228,
+    "ast_hash": "fd38434625824d12f17a36d78451e5db",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/LoginView.swift": {
+    "mtime": 1794601548.5954554,
+    "seen": 1794601992.711324,
+    "ast_hash": "22ad73be3369dc631f7485bd30f3dc92",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/SpaceDetailView.swift": {
+    "mtime": 1794601548.6073103,
+    "seen": 1794601992.711325,
+    "ast_hash": "a887cb0c52fb1de2bfce7431e849e79e",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/SpacesView.swift": {
+    "mtime": 1794601871.9345057,
+    "seen": 1794601992.711326,
+    "ast_hash": "1917c1892de6aad95e5bfeed913a9a38",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/WateringSheet.swift": {
+    "mtime": 1794601871.9347353,
+    "seen": 1794601992.711327,
+    "ast_hash": "67c90cebe45249a947f8f9fbf090b086",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Sources/CanopyAPI/Live.swift": {
+    "mtime": 1794601408.5722475,
+    "seen": 1794601992.7113311,
+    "ast_hash": "a14de391590511376a784a33af889e0f",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Sources/CanopyAPI/WateringDraft.swift": {
+    "mtime": 1794601440.9128568,
+    "seen": 1794601992.711332,
+    "ast_hash": "958838f5e485a0c2a67bc9fdf24c3a85",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Tests/CanopyAPITests/AppLogicTests.swift": {
+    "mtime": 1794601440.8648925,
+    "seen": 1794601992.711335,
+    "ast_hash": "fb4a1bc6154714ae8b715647b12b3004",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
