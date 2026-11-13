@@ -23,6 +23,21 @@ logging.getLogger("httpcore").setLevel(logging.WARNING)
 log = logging.getLogger("canopy")
 
 
+# Valores de ejemplo publicados en el repo (.env.example, README, launch.json): nunca valen
+EXAMPLE_SECRETS = {"cambia-esto", "cambia-esto-en-produccion", "cambia-esta-clave", "canopy-dev"}
+MIN_SECRET_KEY_BYTES = 32
+MIN_ADMIN_PASSWORD_LEN = 12
+
+
+def check_secret_key(key: str) -> None:
+    """Se niega a arrancar con una SECRET_KEY vacía, de ejemplo o corta: con ella cualquiera forja un JWT."""
+    if key.strip() in EXAMPLE_SECRETS or len(key.encode()) < MIN_SECRET_KEY_BYTES:
+        raise RuntimeError(
+            f"SECRET_KEY vacía, de ejemplo o de menos de {MIN_SECRET_KEY_BYTES} bytes. Genera una con: "
+            'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+        )
+
+
 def bootstrap_admin() -> None:
     """Crea el usuario inicial desde ADMIN_EMAIL / ADMIN_PASSWORD si aún no hay usuarios."""
     settings = get_settings()
@@ -31,6 +46,11 @@ def bootstrap_admin() -> None:
     with SessionLocal() as db:
         if db.scalar(select(User.id).limit(1)) is not None:
             return
+        if settings.admin_password in EXAMPLE_SECRETS or len(settings.admin_password) < MIN_ADMIN_PASSWORD_LEN:
+            raise RuntimeError(
+                f"ADMIN_PASSWORD de ejemplo o de menos de {MIN_ADMIN_PASSWORD_LEN} caracteres: "
+                "elige otra para crear el usuario inicial."
+            )
         db.add(
             User(
                 email=settings.admin_email.lower(),
@@ -48,6 +68,7 @@ def telegram_command(chat_id: str, text: str) -> str | None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    check_secret_key(get_settings().secret_key)
     get_settings().upload_dir.mkdir(parents=True, exist_ok=True)
     bootstrap_admin()
     hub.loop = asyncio.get_running_loop()

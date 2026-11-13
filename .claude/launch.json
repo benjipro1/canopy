@@ -9,7 +9,8 @@
         "DATABASE_URL": "postgresql+psycopg://canopy:canopy-dev@127.0.0.1:15432/canopy",
         "UPLOAD_DIR": "./backend/uploads",
         "ADMIN_EMAIL": "admin@canopy.local",
-        "ADMIN_PASSWORD": "canopy-dev",
+        "SECRET_KEY": "solo-desarrollo-local-no-usar-en-produccion",
+        "ADMIN_PASSWORD": "canopy-dev-local",
         "MQTT_HOST": "127.0.0.1",
         "MQTT_USER": "canopy",
         "MQTT_PASSWORD": "canopy-dev"
