@@ -112,7 +112,8 @@ export function PlantPage() {
         {waterings.data && <WateringCharts waterings={waterings.data} />}
       </section>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
+      {/* minmax(0,…): sin esto la tabla de riegos ensancha la columna y la página en el celular */}
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 lg:items-start">
         <section>
           <SectionTitle title="Riegos" aside={waterings.data ? `${waterings.data.length} registros` : undefined} />
           {waterings.data?.length === 0 && <p className="text-sm text-muted">Sin riegos registrados.</p>}

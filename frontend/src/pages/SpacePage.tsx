@@ -103,9 +103,15 @@ export function SpacePage() {
             </div>
           </div>
         </div>
-        <RoundButton label="Opciones del espacio" onClick={() => setSheet('opciones')}>
-          <IconMore />
-        </RoundButton>
+        <div className="flex shrink-0 items-center gap-2">
+          {/* En escritorio, "Registrar" va en la cabecera; el botón flotante queda solo para el celular */}
+          <Button className="max-lg:hidden" onClick={() => setSheet('registrar')}>
+            <IconPlus width={16} height={16} /> Registrar
+          </Button>
+          <RoundButton label="Opciones del espacio" onClick={() => setSheet('opciones')}>
+            <IconMore />
+          </RoundButton>
+        </div>
       </header>
 
       <ActiveAlerts spaceId={spaceId} />
@@ -126,7 +132,7 @@ export function SpacePage() {
                 </Button>
               </Empty>
             ) : (
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
                 {plants.map((p) => (
                   <PlantCard key={p.id} plant={p} />
                 ))}
@@ -144,7 +150,7 @@ export function SpacePage() {
       {/* Botón flotante para registrar rápido desde el celular */}
       <button
         onClick={() => setSheet('registrar')}
-        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex h-14 items-center gap-2 rounded-full bg-forest px-6 text-white shadow-[0_12px_30px_-10px_rgba(20,32,26,0.7)] hover:bg-forest-2"
+        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex h-14 items-center gap-2 rounded-full bg-forest px-6 text-white shadow-[0_12px_30px_-10px_rgba(20,32,26,0.7)] hover:bg-forest-2 lg:hidden"
       >
         <IconPlus /> Registrar
       </button>

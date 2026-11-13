@@ -108,7 +108,7 @@ export function NumberInput(props: InputHTMLAttributes<HTMLInputElement>) {
 }
 
 export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cx(inputClass, 'appearance-none pr-8', className)} {...props} />
+  return <select className={cx(inputClass, 'select-chevron appearance-none pr-10', className)} {...props} />
 }
 
 export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -119,7 +119,7 @@ export function Chip({ children, className }: { children: ReactNode; className?:
   return (
     <span
       className={cx(
-        'inline-flex items-center rounded-md border border-line bg-chip px-2 py-0.5 font-mono text-[11px] tracking-wider text-ink-2',
+        'inline-flex shrink-0 items-center rounded-md border border-line bg-chip px-2 py-0.5 font-mono text-[11px] tracking-wider whitespace-nowrap text-ink-2',
         className,
       )}
     >

@@ -43,7 +43,8 @@ export function Layout() {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Brand />
           <nav className="flex gap-1">
-            <NavLink to="/" end className={navClass}>
+            {/* Espacio, planta y ambiente cuelgan de "Espacios": activo en todo lo que no es Ajustes */}
+            <NavLink to="/" className={() => navClass({ isActive: !location.pathname.startsWith('/ajustes') })}>
               Espacios
             </NavLink>
             <NavLink to="/ajustes" className={navClass}>
