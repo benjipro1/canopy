@@ -1,8 +1,8 @@
 {
   ".claude/launch.json": {
-    "mtime": 1794595092.8297138,
-    "seen": 1794599109.550845,
-    "ast_hash": "2f4dedbb1f8521fca0fae7a03d9837fc",
+    "mtime": 1794600508.076426,
+    "seen": 1794600769.822125,
+    "ast_hash": "acb154b57a125b3f372243721a13d29a",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1794599063.940977,
-    "seen": 1794599109.550957,
-    "ast_hash": "726a25846c11452b103044e20f323067",
+    "mtime": 1794600760.2201385,
+    "seen": 1794600769.822252,
+    "ast_hash": "47803a82094d169526a23e7d26b5e4a2",
     "semantic_hash": ""
   },
   "backend/requirements-dev.txt": {
@@ -663,6 +663,72 @@
     "mtime": 1794598975.9525623,
     "seen": 1794599109.550849,
     "ast_hash": "44f92b05b27b4fe4646a7481b280401a",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/Assets.xcassets/AccentColor.colorset/Contents.json": {
+    "mtime": 1794600383.6163104,
+    "seen": 1794600769.8222349,
+    "ast_hash": "81687c04c18e1ddd3ef0d110bb928766",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1794600378.8970227,
+    "seen": 1794600769.8222358,
+    "ast_hash": "656e426612a7126f2dc91453413e7c4a",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/Assets.xcassets/Contents.json": {
+    "mtime": 1794600378.891895,
+    "seen": 1794600769.822238,
+    "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/CanopyApp.swift": {
+    "mtime": 1794600378.7973382,
+    "seen": 1794600769.822239,
+    "ast_hash": "aebc5a98b578cf1c2faede65376586a4",
+    "semantic_hash": ""
+  },
+  "ios/Canopy/ConnectionView.swift": {
+    "mtime": 1794600618.5851672,
+    "seen": 1794600769.82224,
+    "ast_hash": "d752c9d3717e09998e79f64e72d8d0c6",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Package.swift": {
+    "mtime": 1794600185.4601564,
+    "seen": 1794600769.822241,
+    "ast_hash": "37905322e648bf6b62dcdc1180bfb038",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Sources/CanopyAPI/CanopyAPI.swift": {
+    "mtime": 1794600185.4905949,
+    "seen": 1794600769.822242,
+    "ast_hash": "274a6676de41174aa52e9a133bf7bc51",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Sources/CanopyAPI/openapi-generator-config.yaml": {
+    "mtime": 1794600185.4762836,
+    "seen": 1794600769.822243,
+    "ast_hash": "518388f8b3acecaa70c1d3f67e2c34a8",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Sources/CanopyAPI/openapi.json": {
+    "mtime": 1794600366.2758954,
+    "seen": 1794600769.8222442,
+    "ast_hash": "6a83b12cd1b93b7566c2018232f96522",
+    "semantic_hash": ""
+  },
+  "ios/CanopyKit/Tests/CanopyAPITests/CanopyAPITests.swift": {
+    "mtime": 1794600201.2387793,
+    "seen": 1794600769.8222451,
+    "ast_hash": "bbcf5b123d1d9eec241ccab78262f8bd",
+    "semantic_hash": ""
+  },
+  "ios/scripts/update-openapi.sh": {
+    "mtime": 1794600364.5868428,
+    "seen": 1794600769.8222458,
+    "ast_hash": "a0626e4c46ea5d4b3e6bf756222aa882",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

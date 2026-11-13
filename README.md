@@ -23,6 +23,7 @@ frontend/    React + Vite + TypeScript + Tailwind
 mosquitto/   Broker MQTT (ESP32 y simulador)
 tools/       simulator.py: nodo ESP32 simulado
 firmware/    PlatformIO: ESP32 DevKit y Arduino Uno R4 WiFi (ver firmware/README.md)
+ios/         App de iPhone en SwiftUI (solo en macOS, con Xcode)
 docs/        Plan, contrato MQTT, mockups y diseño original
 ```
 
@@ -107,6 +108,18 @@ La documentación interactiva de la API está en `http://localhost:8000/api/docs
 
 **Autenticación**: la web usa la cookie de sesión (`POST /api/auth/login`). Los clientes nativos piden un token con
 `POST /api/auth/token` y lo envían como `Authorization: Bearer <token>`, también en el WebSocket `/api/ws`.
+
+### App de iPhone (macOS)
+
+Requiere Xcode 16 o superior. Abre `ios/Canopy.xcodeproj`, elige un simulador y ejecuta. La primera vez, Xcode pide
+confiar en el plugin *OpenAPIGenerator*, que genera el cliente Swift desde `ios/CanopyKit/Sources/CanopyAPI/openapi.json`.
+
+- En el simulador, `http://127.0.0.1:8000` es el backend de la Mac (configuración `canopy-api-sqlite` de `.claude/launch.json`).
+- Si cambia la API, regenera el esquema con `ios/scripts/update-openapi.sh`. El script vuelve opcionales los campos
+  `anyOf: [X, null]` de FastAPI, que el generador descartaría.
+- Pruebas del cliente: `cd ios/CanopyKit && swift test`.
+- Para instalarla en tu iPhone: elige tu equipo en *Signing & Capabilities* y, si Xcode lo pide, cambia el
+  *Bundle Identifier* (`grow.canopy.app`). Con un Apple ID gratuito, la firma caduca a los 7 días.
 
 ## Decisiones
 
