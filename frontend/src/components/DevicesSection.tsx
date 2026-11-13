@@ -85,7 +85,7 @@ export function DevicesSection() {
   return (
     <section className="mb-10">
       <SectionTitle title="Dispositivos" aside={devices.data ? `${devices.data.length} nodo${devices.data.length === 1 ? '' : 's'}` : undefined} />
-      <ErrorText error={devices.error} />
+      <ErrorText error={devices.error ?? spaces.error} />
       {devices.data?.length === 0 && (
         <div className="rounded-3xl border border-dashed border-line p-5 text-sm text-ink-2">
           <p className="font-medium text-ink">Todavía no se detectó ningún sensor.</p>
@@ -96,9 +96,9 @@ export function DevicesSection() {
         </div>
       )}
       <ul className="flex flex-col gap-3">
-        {devices.data?.map((d) => (
-          <DeviceRow key={d.id} device={d} spaces={spaces.data ?? []} />
-        ))}
+        {/* El <Select> de espacio no es controlado: sin las opciones cargadas mostraría "Sin asignar" y al guardar desvincularía */}
+        {spaces.data &&
+          devices.data?.map((d) => <DeviceRow key={d.id} device={d} spaces={spaces.data} />)}
       </ul>
     </section>
   )
