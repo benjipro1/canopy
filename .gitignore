@@ -23,6 +23,13 @@ data/
 .DS_Store
 Thumbs.db
 
+# iOS (Xcode y SwiftPM)
+ios/build/
+ios/CanopyKit/.build/
+.swiftpm/
+xcuserdata/
+DerivedData/
+
 # PlatformIO
 firmware/.pio/
 firmware/include/secrets.h

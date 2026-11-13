@@ -17,6 +17,18 @@
       "port": 8000
     },
     {
+      "name": "canopy-api-sqlite",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--directory", "backend", "uvicorn", "app.main:app", "--port", "8000"],
+      "env": {
+        "DATABASE_URL": "sqlite:///./canopy-dev.db",
+        "UPLOAD_DIR": "./uploads",
+        "ADMIN_EMAIL": "",
+        "ADMIN_PASSWORD": ""
+      },
+      "port": 8000
+    },
+    {
       "name": "canopy-web",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
