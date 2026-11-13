@@ -35,8 +35,12 @@ cp .env.example .env      # y cambia las claves
 docker compose up -d --build
 ```
 
+- `SECRET_KEY`, `POSTGRES_PASSWORD` y `MQTT_PASSWORD` son obligatorias: sin ellas `docker compose` se detiene con `falta VAR`.
+- `SECRET_KEY` firma las sesiones. El backend no arranca si está vacía, si es un valor de ejemplo o si mide menos de 32 bytes.
+  Genérala con `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+
 - Dashboard: `http://<ip-o-nombre-tailscale>:8080` (puerto configurable con `WEB_PORT`).
-- Entras con `ADMIN_EMAIL` / `ADMIN_PASSWORD`. El usuario se crea solo la primera vez, cuando la base está vacía.
+- Entras con `ADMIN_EMAIL` / `ADMIN_PASSWORD`. El usuario se crea solo la primera vez, cuando la base está vacía; con una clave de ejemplo o de menos de 12 caracteres el backend no arranca.
 - Las migraciones se aplican solas al arrancar el backend.
 - Datos persistentes en volúmenes: `db-data` (Postgres), `uploads` (fotos) y `mosquitto-data`.
 - HTTPS con Tailscale: `tailscale serve --bg 8080`, y en `.env` pon `COOKIE_SECURE=true`.
@@ -65,8 +69,9 @@ DATABASE_URL=postgresql+psycopg://canopy:<POSTGRES_PASSWORD>@127.0.0.1:15432/can
 MQTT_HOST=127.0.0.1
 MQTT_USER=canopy
 MQTT_PASSWORD=<MQTT_PASSWORD>
+SECRET_KEY=solo-desarrollo-local-no-usar-en-produccion
 ADMIN_EMAIL=admin@canopy.local
-ADMIN_PASSWORD=canopy-dev
+ADMIN_PASSWORD=canopy-dev-local
 ```
 
 > En Windows usa `127.0.0.1`, no `localhost`: `localhost` intenta primero IPv6 y la conexión a Docker se queda colgada.

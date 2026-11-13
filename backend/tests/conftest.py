@@ -5,6 +5,7 @@ from pathlib import Path
 _tmp = Path(tempfile.mkdtemp(prefix="canopy-test-"))
 os.environ["DATABASE_URL"] = f"sqlite:///{_tmp / 'test.db'}"
 os.environ["UPLOAD_DIR"] = str(_tmp / "uploads")
+os.environ["SECRET_KEY"] = "clave-de-pruebas-de-32-bytes-o-mas"
 os.environ["ADMIN_EMAIL"] = ""
 os.environ["ADMIN_PASSWORD"] = ""
 

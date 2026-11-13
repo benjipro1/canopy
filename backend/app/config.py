@@ -8,7 +8,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./canopy.db"
-    secret_key: str = "cambia-esto-en-produccion"
+    # Firma los JWT. Sin valor por defecto: main.check_secret_key() exige una clave real al arrancar.
+    secret_key: str = ""
     session_days: int = 30
     # Tailscale sin HTTPS -> False. Con `tailscale serve` (HTTPS) -> True.
     cookie_secure: bool = False
