@@ -146,3 +146,56 @@ def test_websocket_receives_live_events(client):
         me = client.get("/api/auth/me").json()
         hub.send_threadsafe(me["id"], {"type": "reading", "space_id": 1})
         assert ws.receive_json() == {"type": "reading", "space_id": 1}
+
+
+# --- Resumen en la lista de espacios ---
+def test_space_list_includes_environment_summary(client):
+    con_sensor = make_space(client, "Carpa A")
+    sin_sensor = make_space(client, "Carpa B")
+    telemetry()
+    claim(client, con_sensor["id"])
+    telemetry(ts=int((utcnow() - timedelta(minutes=5)).timestamp()), temp=20.0)
+    telemetry(temp=25.0, rh=60.0)
+
+    spaces = {s["id"]: s for s in client.get("/api/spaces").json()}
+    env = spaces[con_sensor["id"]]["environment"]
+    assert env["sensor"] == "en_linea"
+    assert env["reading"]["temp"] == 25.0 and env["reading"]["rh"] == 60.0
+    assert env["reading"]["vpd"] is not None and env["reading"]["time"]
+    assert spaces[sin_sensor["id"]]["environment"] == {"reading": None, "sensor": None}
+    # El detalle trae el mismo resumen
+    detail = client.get(f"/api/spaces/{con_sensor['id']}").json()
+    assert detail["environment"] == env
+
+
+def test_space_list_marks_silent_sensor(client):
+    space = make_space(client)
+    telemetry()
+    claim(client, space["id"])
+    with SessionLocal() as db:
+        handle_status(db, "nodo-1", b"offline")
+    env = client.get("/api/spaces").json()[0]["environment"]
+    assert env["sensor"] == "sin_reportar"
+
+
+def test_space_list_queries_do_not_grow_with_spaces(client):
+    from sqlalchemy import event
+
+    from app.db import engine
+
+    def count_queries():
+        statements = []
+        listener = lambda *args: statements.append(args[2])  # noqa: E731
+        event.listen(engine, "before_cursor_execute", listener)
+        try:
+            assert client.get("/api/spaces").status_code == 200
+        finally:
+            event.remove(engine, "before_cursor_execute", listener)
+        return sum("readings" in s or "FROM devices" in s for s in statements)
+
+    make_space(client, "Uno")
+    one = count_queries()
+    assert one == 2  # lecturas + nodos
+    for name in ("Dos", "Tres", "Cuatro"):
+        make_space(client, name)
+    assert count_queries() == one

@@ -20,6 +20,7 @@ from app.schemas import (
 from app.security import current_user
 from app.services import (
     current_stage_event,
+    environment_summaries,
     get_space,
     plant_summary,
     space_detail,
@@ -38,7 +39,9 @@ def list_spaces(
     query = select(Space).where(Space.owner_id == user.id).order_by(Space.created_at)
     if not include_archived:
         query = query.where(Space.archived.is_(False))
-    return [space_out(db, s) for s in db.scalars(query)]
+    spaces = list(db.scalars(query))
+    environments = environment_summaries(db, [s.id for s in spaces])
+    return [space_out(db, s, environments[s.id]) for s in spaces]
 
 
 @router.post("", response_model=SpaceDetail, status_code=status.HTTP_201_CREATED)

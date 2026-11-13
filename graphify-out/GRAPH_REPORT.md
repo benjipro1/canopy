@@ -1,35 +1,34 @@
 # Graph Report - canopy  (2026-11-13)
 
 ## Corpus Check
-- 103 files · ~57,245 words
+- 122 files · ~66,823 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 15 file(s) not represented in the graph (top: (none) 9, .ini 2, .example 1)
+- Unclassified: 18 file(s) not represented in the graph (top: (none) 9, .ini 2, .resolved 2)
 
 ## Summary
-- 1183 nodes · 2933 edges · 84 communities (72 shown, 12 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 285 edges (avg confidence: 0.93)
+- 1364 nodes · 3273 edges · 105 communities (87 shown, 18 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 313 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0898e379`
+- Built from commit: `e343b78c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - app/alerts.py
-- environment
+- Device
 - SpacePage.tsx
 - package.json
-- get_settings
+- env.py
 - ui.tsx
-- schemas.py
+- PlantPage.tsx
 - api.ts
 - Canopy — Plan del proyecto (v2)
 - User
-- spaces.py
+- schemas.py
 - sensors.cpp
-- Base
-- telegram.py
+- CanopyApp.swift
 - TelegramBot
 - forms.tsx
 - compilerOptions
@@ -48,7 +47,7 @@
 - with
 - components.jsx
 - format.ts
-- auth.py
+- get_settings
 - sections-tail.jsx
 - AlertSettingsForm.tsx
 - LiveHub
@@ -58,23 +57,23 @@
 - config.cpp
 - DevicesSection.tsx
 - db
-- main.py
+- spaces.py
 - services
 - mosquitto
 - dashboard.jsx
 - .oxlintrc.json
-- test_auth.py
+- test_ambiente.py
 - healthcheck
 - web
 - services
-- Canopy - Dashboard OLD/app.jsx
+- reservoir.py
 - Canopy - Landing OLD/app.jsx
 - landing.jsx
 - tsconfig.json
 - dependencies
 - .claude/CLAUDE.md
 - entrypoint.sh
-- models.py
+- environment.py
 - conftest.py
 - 5. Frontend: completar pantallas del plan y estados de error
 - 4. Calidad: robustez de API, cobertura de pruebas y documentación
@@ -98,18 +97,39 @@
 - firmware
 - frontend
 - True
+- .client
+- AppLogicTests.swift
+- CanopyAPI
+- User
+- WateringDraft
+- openapi-generator-config.yaml
+- utcnow
+- Package.swift
+- update-openapi.sh
+- SpaceDetailView
+- test_auth.py
+- handle_telemetry
+- StatusTransport
+- LiveEvent
+- WateringSheet
+- Keychain
+- .events
+- leaf_vpd
+- readings
+- Jobs
+- 0001_bitacora.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `User` - 73 edges
-2. `utcnow()` - 49 edges
+2. `utcnow()` - 50 edges
 3. `get_settings()` - 38 edges
 4. `SpacePage()` - 31 edges
-5. `get_space()` - 26 edges
-6. `PlantPage()` - 25 edges
-7. `Device` - 24 edges
+5. `Device` - 26 edges
+6. `get_space()` - 26 edges
+7. `PlantPage()` - 25 edges
 8. `AlertStatus` - 24 edges
 9. `ErrorText()` - 23 edges
-10. `Space` - 21 edges
+10. `Space` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Avance` --references--> `CanopyMark()`  [INFERRED]
@@ -126,62 +146,62 @@
 ## Import Cycles
 - None detected.
 
-## Communities (84 total, 12 thin omitted)
+## Communities (105 total, 18 thin omitted)
 
 ### Community 0 - "app/alerts.py"
-Cohesion: 0.05
-Nodes (58): build_summary(), check_devices(), check_summaries(), check_watering(), classify(), describe(), _duration(), evaluate_reading() (+50 more)
+Cohesion: 0.16
+Nodes (21): build_summary(), check_devices(), check_summaries(), check_watering(), classify(), describe(), _duration(), effective_ranges() (+13 more)
 
-### Community 1 - "environment"
-Cohesion: 0.10
-Nodes (12): delete_device(), get_device(), list_devices(), update_device(), environment(), pick_bucket(), readings(), _series_postgres() (+4 more)
+### Community 1 - "Device"
+Cohesion: 0.13
+Nodes (11): Device, MqttBridge, _on_connect(), _on_message(), delete_device(), get_device(), list_devices(), update_device() (+3 more)
 
 ### Community 2 - "SpacePage.tsx"
-Cohesion: 0.15
-Nodes (38): ActiveAlerts(), ActivityTimeline(), describe(), ICONS, n(), TITLES, IconAlert(), IconArrowUpRight() (+30 more)
+Cohesion: 0.21
+Nodes (21): ActiveAlerts(), ActivityTimeline(), describe(), ICONS, n(), TITLES, IconAlert(), IconBack() (+13 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.12
 Nodes (23): devDependencies, oxlint@^1.81.0, tailwindcss@^4.3.3, @tailwindcss/vite@^4.3.3, @types/node@^24.13.3, @types/react@^19.2.18, @types/react-dom@^19.2.7, typescript@~6.0.2 (+15 more)
 
-### Community 4 - "get_settings"
-Cohesion: 0.17
-Nodes (7): include_object(), run_migrations_offline(), run_migrations_online(), get_settings(), Settings, make_engine(), test_telegram_token_never_logged()
+### Community 4 - "env.py"
+Cohesion: 0.32
+Nodes (4): include_object(), run_migrations_offline(), run_migrations_online(), make_engine()
 
 ### Community 5 - "ui.tsx"
-Cohesion: 0.17
-Nodes (22): App(), EnvironmentPage, PlantPage, queryClient, CanopyMark(), Brand(), Layout(), Empty() (+14 more)
+Cohesion: 0.16
+Nodes (23): App(), EnvironmentPage, PlantPage, queryClient, IconArrowUpRight(), IconClose(), BackLink(), Chip() (+15 more)
 
-### Community 6 - "schemas.py"
-Cohesion: 0.15
-Nodes (24): Metric, ReservoirKind, Stage, SystemType, AlertRuleIn, AlertRuleOut, DeviceUpdate, EnvironmentOut (+16 more)
+### Community 6 - "PlantPage.tsx"
+Cohesion: 0.30
+Nodes (16): PlantCard(), PlantHeading(), Reading(), WateringCharts(), dayOf(), formatDate(), num(), pad2() (+8 more)
 
 ### Community 7 - "api.ts"
-Cohesion: 0.11
-Nodes (31): detailMessage(), PlantInput, request(), ReservoirInput, SpaceInput, StageInput, WateringInput, ActivityItem (+23 more)
+Cohesion: 0.10
+Nodes (32): ApiError, detailMessage(), PlantInput, request(), ReservoirInput, SpaceInput, StageInput, WateringInput (+24 more)
 
 ### Community 8 - "Canopy — Plan del proyecto (v2)"
 Cohesion: 0.20
 Nodes (10): Arquitectura, Avance, Canopy — Plan del proyecto (v2), Contexto, Contrato MQTT, Estructura del repo (monorepo), Fases, Pantallas (v1) (+2 more)
 
 ### Community 9 - "User"
-Cohesion: 0.13
-Nodes (22): effective_ranges(), AlertRule, User, alert_out(), create_telegram_link(), list_alerts(), _notifications_out(), read_alert_settings() (+14 more)
+Cohesion: 0.15
+Nodes (16): AlertRule, alert_out(), create_telegram_link(), list_alerts(), _notifications_out(), read_alert_settings(), read_notifications(), replace_alert_settings() (+8 more)
 
-### Community 10 - "spaces.py"
-Cohesion: 0.18
-Nodes (24): Plant, Space, StageEvent, Watering, change_plant_stage(), change_space_stage(), create_plant(), create_space() (+16 more)
+### Community 10 - "schemas.py"
+Cohesion: 0.14
+Nodes (25): Metric, ReservoirKind, Stage, SystemType, AlertOut, AlertRuleIn, AlertRuleOut, AlertSettingsIn (+17 more)
 
 ### Community 11 - "sensors.cpp"
 Cohesion: 0.10
 Nodes (16): begin(), Bus, name, wire, Climate, Aht20, Bme280, Dht22 (+8 more)
 
-### Community 12 - "Base"
-Cohesion: 0.15
-Nodes (6): Base, UTCDateTime, ReservoirLog, create_reservoir_log(), delete_reservoir_log(), list_reservoir_logs()
+### Community 13 - "CanopyApp.swift"
+Cohesion: 0.16
+Nodes (10): API, CanopyApp, .body, describe(), EnvironmentValues, RootView, .body, Session (+2 more)
 
 ### Community 15 - "forms.tsx"
-Cohesion: 0.31
+Cohesion: 0.30
 Nodes (22): FormShell(), NoteForm(), PlantForm(), PlantSelect(), ReservoirForm(), SpaceForm(), StageForm(), StageSelect() (+14 more)
 
 ### Community 16 - "compilerOptions"
@@ -189,8 +209,8 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+12 more)
 
 ### Community 17 - "notes.py"
-Cohesion: 0.11
-Nodes (18): Note, Photo, create_note(), delete_note(), list_notes(), note_out(), read_photo(), save_photo() (+10 more)
+Cohesion: 0.14
+Nodes (11): UTCDateTime, Note, Photo, create_note(), delete_note(), list_notes(), note_out(), read_photo() (+3 more)
 
 ### Community 18 - "compilerOptions"
 Cohesion: 0.12
@@ -205,8 +225,8 @@ Cohesion: 0.21
 Nodes (8): TweakColor(), TweakRadio(), TweakRow(), TweakSelect(), TweakSlider(), TweakText(), __TwkCheck(), __twkIsLight()
 
 ### Community 21 - "test_bitacora.py"
-Cohesion: 0.30
-Nodes (11): jpeg_bytes(), make_plant(), make_space(), test_invalid_photo_rejected(), test_note_with_photo_and_activity(), test_plant_created_mid_stage(), test_reservoir_log(), test_space_stage_applies_to_plants() (+3 more)
+Cohesion: 0.27
+Nodes (12): jpeg_bytes(), make_plant(), make_space(), test_invalid_photo_rejected(), test_note_with_photo_and_activity(), test_other_owner_cannot_access(), test_plant_created_mid_stage(), test_reservoir_log() (+4 more)
 
 ### Community 22 - "sections.jsx"
 Cohesion: 0.26
@@ -234,30 +254,30 @@ Nodes (9): blink(), checkResetButton(), connectMqtt(), flushPending(), loop(), r
 
 ### Community 28 - "EnvironmentCharts.tsx"
 Cohesion: 0.27
-Nodes (10): AXIS_TICK, ChartTooltip(), dayTicks(), EnvironmentCharts(), MetricChart(), MetricKey, METRICS, Point (+2 more)
+Nodes (11): AXIS_TICK, ChartTooltip(), dayTicks(), EnvironmentCharts(), MetricChart(), MetricKey, METRICS, Point (+3 more)
 
 ### Community 29 - "with"
 Cohesion: 0.18
 Nodes (17): steps, steps, steps, steps, steps, name, run, uses (+9 more)
 
 ### Community 30 - "components.jsx"
-Cohesion: 0.20
-Nodes (4): ACTIVITY, AMBIENT, I, PLANTS
+Cohesion: 0.23
+Nodes (12): App(), STATE_LABELS, TWEAK_DEFAULTS, ACTIVITY, AMBIENT, EmptyAmbient(), EmptyPlants(), Header() (+4 more)
 
 ### Community 31 - "format.ts"
-Cohesion: 0.16
-Nodes (19): DOT, EnvironmentCard(), Metric, withRange(), IconArrowRight(), IconClock(), compactLux(), formatDate() (+11 more)
+Cohesion: 0.27
+Nodes (11): DOT, EnvironmentCard(), Metric, withRange(), IconArrowRight(), IconClock(), compactLux(), thousands() (+3 more)
 
-### Community 32 - "auth.py"
-Cohesion: 0.29
-Nodes (8): authenticate(), login(), logout(), me(), token(), LoginIn, create_session_token(), verify_password()
+### Community 32 - "get_settings"
+Cohesion: 0.09
+Nodes (16): get_settings(), Settings, get_db(), bootstrap_admin(), health(), lifespan(), telegram_command(), authenticate() (+8 more)
 
 ### Community 33 - "sections-tail.jsx"
 Cohesion: 0.29
 Nodes (9): FinalCTA(), FinalForm(), FinalFormInner(), Footer(), FooterCol(), Hardware(), HardwareAtmosferica(), HardwareEditorial() (+1 more)
 
 ### Community 34 - "AlertSettingsForm.tsx"
-Cohesion: 0.31
+Cohesion: 0.36
 Nodes (9): AlertSettingsForm(), Editor(), GENERAL, key(), RangeRow(), SUGGESTED, toValues(), Values (+1 more)
 
 ### Community 36 - "Icon"
@@ -273,16 +293,16 @@ Cohesion: 0.20
 Nodes (8): demoMeasurement(), Measurement, lux, rh, temp, read(), measure(), measure()
 
 ### Community 40 - "DevicesSection.tsx"
-Cohesion: 0.37
-Nodes (11): DeviceRow(), DevicesSection(), IconSend(), IconTrash(), browserTimezone(), NotificationsSection(), Button(), Chip() (+3 more)
+Cohesion: 0.24
+Nodes (17): DeviceRow(), DevicesSection(), CanopyMark(), IconSend(), IconTrash(), Brand(), Layout(), browserTimezone() (+9 more)
 
 ### Community 41 - "db"
 Cohesion: 0.25
 Nodes (8): environment, image, restart, volumes, POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, db
 
-### Community 42 - "main.py"
-Cohesion: 0.23
-Nodes (5): bootstrap_admin(), health(), lifespan(), telegram_command(), hash_password()
+### Community 42 - "spaces.py"
+Cohesion: 0.16
+Nodes (20): Base, Plant, StageEvent, change_space_stage(), create_plant(), create_space(), delete_space(), list_spaces() (+12 more)
 
 ### Community 43 - "services"
 Cohesion: 0.29
@@ -300,9 +320,9 @@ Nodes (5): CanopyDashboard(), MiniSparkline(), PlantRow(), useDrift(), VarPill()
 Cohesion: 0.33
 Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema
 
-### Community 47 - "test_auth.py"
-Cohesion: 0.19
-Nodes (4): bearer(), test_bearer_auth(), test_bearer_invalid_or_expired(), test_websocket_bearer()
+### Community 47 - "test_ambiente.py"
+Cohesion: 0.24
+Nodes (16): claim(), make_space(), telemetry(), test_bad_device_clock_falls_back_to_server_time(), test_claim_device_then_readings_belong_to_space(), test_device_timestamp_used_when_sane_and_duplicates_ignored(), test_environment_empty_without_sensor(), test_first_message_registers_unassigned_device() (+8 more)
 
 ### Community 48 - "healthcheck"
 Cohesion: 0.40
@@ -316,16 +336,20 @@ Nodes (5): web, build, depends_on, ports, restart
 Cohesion: 0.50
 Nodes (3): ports, services, db
 
+### Community 51 - "reservoir.py"
+Cohesion: 0.18
+Nodes (7): upgrade(), upgrade(), ReservoirLog, create_reservoir_log(), delete_reservoir_log(), list_reservoir_logs(), ReservoirIn
+
 ### Community 55 - "dependencies"
 Cohesion: 0.17
 Nodes (12): dependencies, @fontsource/ibm-plex-mono@^5.3.0, @fontsource/ibm-plex-sans@^5.3.0, @fontsource-variable/fraunces@^5.3.0, react@^19.2.8, react-dom@^19.2.8, react-router@^7.18.4, @tanstack/react-query@^5.103.2 (+4 more)
 
-### Community 60 - "models.py"
-Cohesion: 0.11
-Nodes (9): owner(), upgrade(), upgrade(), upgrade(), get_db(), live(), connection_token(), current_user() (+1 more)
+### Community 60 - "environment.py"
+Cohesion: 0.16
+Nodes (7): live(), _series_postgres(), _series_python(), SeriesPoint, connection_token(), current_user(), user_from_token()
 
 ### Community 61 - "conftest.py"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (3): anon(), client(), db_schema()
 
 ### Community 62 - "5. Frontend: completar pantallas del plan y estados de error"
@@ -373,7 +397,7 @@ Cohesion: 0.18
 Nodes (11): image, options, ports, DATABASE_URL, migrations, env, name, runs-on (+3 more)
 
 ### Community 73 - "main"
-Cohesion: 0.27
+Cohesion: 0.21
 Nodes (9): Flujo de ramas, graphify, Flujo de ramas, Mensajes de commit, Protección de `main` (GitHub), Publicar una versión, Ramas de trabajo, Ramas permanentes (+1 more)
 
 ### Community 74 - "env"
@@ -381,8 +405,8 @@ Cohesion: 0.24
 Nodes (10): env, env, ADMIN_EMAIL, ADMIN_PASSWORD, MQTT_PASSWORD, MQTT_USER, POSTGRES_DB, POSTGRES_PASSWORD (+2 more)
 
 ### Community 75 - "Canopy"
-Cohesion: 0.22
-Nodes (6): Canopy, Decisiones, Desarrollo local, Desplegar en el servidor (Docker), Estructura, Respaldo rápido
+Cohesion: 0.20
+Nodes (7): App de iPhone (macOS), Canopy, Decisiones, Desarrollo local, Desplegar en el servidor (Docker), Estructura, Respaldo rápido
 
 ### Community 76 - "backend"
 Cohesion: 0.22
@@ -393,7 +417,7 @@ Cohesion: 0.25
 Nodes (6): Cargarlo, Configuración (primer arranque), Firmware del nodo (ESP32), LED, Robustez, Sensores soportados (detección automática)
 
 ### Community 78 - "simulator.py"
-Cohesion: 0.25
+Cohesion: 0.33
 Nodes (3): light_factor(), publish(), sample()
 
 ### Community 79 - "Contrato MQTT · nodos de Canopy"
@@ -416,25 +440,81 @@ Nodes (5): defaults, name, runs-on, timeout-minutes, frontend
 Cohesion: 0.50
 Nodes (4): branches, True, push, workflow_dispatch
 
+### Community 84 - ".client"
+Cohesion: 0.14
+Nodes (4): BearerMiddleware, FlexibleISO8601DateTranscoder, encodedDatesRoundTrip(), rejectsGarbageDates()
+
+### Community 85 - "AppLogicTests.swift"
+Cohesion: 0.12
+Nodes (11): Foundation, HTTPTypes, CanopyAPI, Counter, unauthorizedResponseEndsSession(), decodesBackendDates(), RecordingTransport, sendsBearerTokenWhenLoggedIn() (+3 more)
+
+### Community 86 - "CanopyAPI"
+Cohesion: 0.18
+Nodes (6): CanopyAPI, Components.Schemas.Stage, .label, formatted(), PlantSummary, SwiftUI
+
+### Community 87 - "User"
+Cohesion: 0.21
+Nodes (16): User, Watering, me(), change_plant_stage(), create_watering(), delete_plant(), delete_watering(), list_waterings() (+8 more)
+
+### Community 88 - "WateringDraft"
+Cohesion: 0.25
+Nodes (5): Invalid, .errorDescription, field, WateringDraft, draftRejectsOutOfRange()
+
+### Community 89 - "openapi-generator-config.yaml"
+Cohesion: 0.50
+Nodes (3): accessModifier, generate, namingStrategy
+
+### Community 90 - "utcnow"
+Cohesion: 0.19
+Nodes (14): utcnow(), alerts(), ingest(), sent(), space(), test_daily_summary_sent_once_per_day(), test_device_offline_and_back(), test_isolated_spike_does_not_alert() (+6 more)
+
+### Community 93 - "SpaceDetailView"
+Cohesion: 0.13
+Nodes (10): EnvironmentSummaryView, .body, SensorBadge, .body, PlantRow, .body, SpaceDetailView, .body (+2 more)
+
+### Community 94 - "test_auth.py"
+Cohesion: 0.19
+Nodes (4): test_websocket_requires_session(), bearer(), test_bearer_auth(), test_websocket_bearer()
+
+### Community 95 - "handle_telemetry"
+Cohesion: 0.24
+Nodes (5): get_or_create_device(), handle_status(), handle_telemetry(), _number(), _timestamp()
+
+### Community 97 - "LiveEvent"
+Cohesion: 0.20
+Nodes (6): LiveEvent, changed, reading, .spaceID, decodesReadingEvent(), otherEventsAskToReload()
+
+### Community 99 - "Keychain"
+Cohesion: 0.31
+Nodes (3): Keychain, .item, Security
+
+### Community 101 - "leaf_vpd"
+Cohesion: 0.36
+Nodes (3): leaf_vpd(), saturation_vapor_pressure(), test_vpd_reference_values()
+
+### Community 102 - "readings"
+Cohesion: 0.29
+Nodes (3): pick_bucket(), readings(), Modelo de datos (Postgres)
+
 ## Knowledge Gaps
-- **20 isolated node(s):** `ts`, `m`, `items_`, `start_`, `count_` (+15 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 441 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **30 isolated node(s):** `ts`, `m`, `items_`, `start_`, `count_` (+25 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 486 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Canopy — Plan del proyecto (v2)` connect `Canopy — Plan del proyecto (v2)` to `environment`, `Canopy`?**
-  _High betweenness centrality (0.241) - this node is a cross-community bridge._
+- **Why does `Canopy — Plan del proyecto (v2)` connect `Canopy — Plan del proyecto (v2)` to `Canopy`, `readings`?**
+  _High betweenness centrality (0.232) - this node is a cross-community bridge._
 - **Are the 52 inferred relationships involving `User` (e.g. with `build_summary()` and `check_summaries()`) actually correct?**
   _`User` has 52 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ts`, `m`, `items_` to the rest of the system?**
-  _20 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `app/alerts.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.05137614678899083 - nodes in this community are weakly interconnected._
-- **Why does `Modelo de datos (Postgres)` connect `environment` to `Canopy — Plan del proyecto (v2)`, `app/alerts.py`?**
-  _High betweenness centrality (0.225) - this node is a cross-community bridge._
+  _30 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Device` be split into smaller, more focused modules?**
+  _Cohesion score 0.13230769230769232 - nodes in this community are weakly interconnected._
+- **Why does `Modelo de datos (Postgres)` connect `readings` to `Canopy — Plan del proyecto (v2)`, `utcnow`?**
+  _High betweenness centrality (0.219) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `SpacePage()` (e.g. with `IconDrop()` and `IconFlask()`) actually correct?**
   _`SpacePage()` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **Should `environment` be split into smaller, more focused modules?**
-  _Cohesion score 0.09971509971509972 - nodes in this community are weakly interconnected._
+- **Should `package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.11666666666666667 - nodes in this community are weakly interconnected._

@@ -63,6 +63,7 @@ class SpaceOut(ORM):
     last_watering_at: datetime | None = None
     active_alerts: int = 0
     watering_reminder_hours: int | None = None
+    environment: "EnvironmentSummary"
 
 
 # --- Riegos ---
@@ -196,6 +197,13 @@ class ReadingOut(ORM):
     vpd: float | None
 
 
+class EnvironmentSummary(BaseModel):
+    """Resumen para la lista de espacios: última lectura y estado de los nodos."""
+
+    reading: ReadingOut | None = None
+    sensor: Literal["en_linea", "sin_reportar"] | None = None  # None: sin nodos asignados
+
+
 class DeviceOut(ORM):
     id: int
     device_id: str
@@ -327,3 +335,5 @@ class TelegramLinkOut(BaseModel):
 
 
 EnvironmentOut.model_rebuild()
+SpaceOut.model_rebuild()
+SpaceDetail.model_rebuild()
