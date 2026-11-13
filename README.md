@@ -102,7 +102,11 @@ cd backend && .venv/Scripts/python -m pytest
 cd frontend && npm run lint && npm run build
 ```
 
-La documentación interactiva de la API está en `http://localhost:8000/docs`.
+La documentación interactiva de la API está en `http://localhost:8000/api/docs`, y el esquema OpenAPI en `/api/openapi.json`
+(también a través de Caddy en el servidor).
+
+**Autenticación**: la web usa la cookie de sesión (`POST /api/auth/login`). Los clientes nativos piden un token con
+`POST /api/auth/token` y lo envían como `Authorization: Bearer <token>`, también en el WebSocket `/api/ws`.
 
 ## Decisiones
 

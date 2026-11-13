@@ -61,7 +61,17 @@ async def lifespan(app: FastAPI):
     bridge.stop()
 
 
-app = FastAPI(title="Canopy API", version="0.1.0", lifespan=lifespan)
+# Esquema y docs bajo /api porque Caddy solo reenvía /api/* al backend.
+# operationId = nombre de la función, para que los clientes generados (Swift, TS) sean legibles.
+app = FastAPI(
+    title="Canopy API",
+    version="0.1.0",
+    lifespan=lifespan,
+    openapi_url="/api/openapi.json",
+    docs_url="/api/docs",
+    redoc_url=None,
+    generate_unique_id_function=lambda route: route.name,
+)
 
 api = APIRouter(prefix="/api")
 api.include_router(auth.router)
